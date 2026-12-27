@@ -1,0 +1,50 @@
+{
+  "title": "Thirsty plant",
+  "status": "Done",
+  "theme": "Forgetting to water",
+  "pain": "The plant asks for water and the owner only remembers when it has wilted",
+  "hook": "A plant sends a text message",
+  "turn": "The Regar reminder lands when the music lifts",
+  "voice": "Narrator: Lucan Rook. Fern: Jen Frankie",
+  "scenes": [
+    "The fern is typing and the message arrives",
+    "The plant says what is in the bubble",
+    "The reply goes out, the ticks turn blue, nothing happens",
+    "Three days run on the clock, the room darkens and the plant wilts",
+    "The reminder drops over the chat",
+    "One tap on Watered and the leaves rise",
+    "The plant answers in the same chat",
+    "Name and address"
+  ],
+  "publish": {
+    "TikTok": "If your plant had your number, you would be blocked by now.",
+    "Shorts": "Your plant just texted you",
+    "Cover": "1.8 s: the fern's message"
+  },
+  "languages": {
+    "pt-br": {
+      "title": "Planta com sede",
+      "status": "Pronto",
+      "theme": "Esquecer de regar",
+      "pain": "A planta pede água e a pessoa só lembra quando já murchou",
+      "hook": "Uma planta manda mensagem no WhatsApp",
+      "turn": "O aviso do Regar chega quando a música sobe",
+      "scenes": [
+        "A Samambaia aparece digitando e a mensagem chega",
+        "A planta fala o que está no balão",
+        "A resposta sai, os tiques ficam azuis e nada acontece",
+        "Três dias passam no relógio, a sala escurece e a planta murcha",
+        "O aviso cai sobre a conversa",
+        "Um toque em Reguei e as folhas levantam",
+        "A planta responde na mesma conversa do início",
+        "Marca e endereço"
+      ],
+      "publish": {
+        "TikTok": "Se a sua planta tivesse WhatsApp, ela já tinha te bloqueado.",
+        "Shorts": "Sua planta mandou mensagem",
+        "Capa": "1,8 s: a mensagem da Samambaia"
+      },
+      "voice": "Narrador: Matheus. Samambaia: Amandoca"
+    }
+  }
+}

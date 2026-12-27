@@ -1,0 +1,10 @@
+/* Regar: fictional brand. Nunito, license SIL OFL 1.1 (fonts/OFL.txt). */
+@font-face{font-family:'F';src:url('fonts/nunito-700.woff2');font-weight:700}
+@font-face{font-family:'F';src:url('fonts/nunito-600.woff2');font-weight:600}
+@font-face{font-family:'F';src:url('fonts/nunito-500.woff2');font-weight:500}
+:root{
+  --accent:#0E7C5A; --accent-night:#7FE3BE;
+  --head:#17332A; --ink:#20302A; --muted:#5A6B64;
+  --line:#DFE8E3; --tile:#E5F2EC; --ok:#0E7C5A;
+  --day:#F5FAF6; --dusk:#4F8578; --night:#0C211E;
+}

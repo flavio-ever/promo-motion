@@ -1,0 +1,12 @@
+{
+  "name": "Night documentary",
+  "use": "Mini documentaries, mystery, true stories",
+  "avoid": "Promos, tutorials",
+  "font": "Newsreader",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Noite",
+    "use": "Minidocumentário, mistério, história real",
+    "avoid": "Promoção, tutorial"
+  }
+}

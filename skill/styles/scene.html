@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- The same scene for every style: scene.html?style=paper. Used by the gallery and by npm test. -->
+<html lang="en" data-app="Corner Café"><head><meta charset="utf-8"><title>Test scene of the styles</title>
+<link rel="stylesheet" href="../motor/motor.css"><link rel="stylesheet" href="../examples/regar/brand/brand.css"><style>:root{--accent:#D6452B;--head:#2A1C18;--ink:#2A1C18;--muted:#6B5750;--day:#FBF6F1;--accent-night:#FF9C7F}.art{position:absolute;left:0;top:0;overflow:visible}</style>
+<script>document.write('<link rel="stylesheet" href="'+(new URLSearchParams(location.search).get('style')||'clean').replace(/[^a-z0-9-]/g,'')+'/style.css">')</script></head><body><div id="stage"></div>
+<script src="../motor/motor.js"></script>
+<script>
+const {lerp,inv,spring,alpha,token}=M,pt=M.lang.startsWith('pt'),TOTAL=4;
+const bg=M.background([{c:alpha(token('accent'),.20),w:820,x:140,y:480},{c:'rgba(255,190,92,.26)',w:720,x:900,y:1150}]);
+const d=document.createElement('div');d.innerHTML=`<svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920"><path class="c4" fill="#EAD2BC" d="M-60 1190H1140V1980H-60Z"/><ellipse class="c5" cx="520" cy="1212" rx="390" ry="62" fill="#B9603F"/><path class="c1" fill="var(--accent)" d="M250 760H790C790 980 730 1190 620 1200H420C310 1190 250 980 250 760Z"/><path class="c1" fill="var(--accent)" d="M782 806C1000 760 1010 1064 732 1064L752 1006C914 1004 904 836 780 862Z"/><ellipse class="c2" cx="520" cy="762" rx="270" ry="58" fill="#5A2C1C"/><path class="c3" fill="#F6E3CF" d="M400 756C400 722 520 716 520 752 520 716 640 722 640 756 640 790 560 798 520 806 480 798 400 790 400 756Z"/><path class="line v" fill="none" stroke="#C9A58C" stroke-width="22" stroke-linecap="round"/><path class="line v" fill="none" stroke="#C9A58C" stroke-width="22" stroke-linecap="round"/></svg>`;
+const art=M.stage.appendChild(d.firstChild),v=[...art.querySelectorAll('.v')];
+const push=M.push(null,{app:'<svg width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="var(--accent)"/><path d="M26 40h40v14c0 14-9 22-20 22s-20-8-20-22zM66 45c14-3 14 16-2 17" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>',title:pt?'Café passado agora':'Fresh coffee',body:pt?'Sua mesa está livre.':'Your table is free.'});
+const C=(pt?[['O',.2],['cheiro',.4],['chegou',.8],['primeiro.',1.3]]:[['The',.2],['smell',.45],['arrived',.8],['first.',1.3]]),cap=M.captions([{s:.2,e:3.8,sg:0,w:C}],0);
+M.run({total:TOTAL,seek(t){bg(t,0);M.drop(push,t,.1,{y:130});
+ v.forEach((p,i)=>{const x=440+i*160,w=Math.sin(t*2.4+i*2)*26;p.setAttribute('d',`M${x} 660C${x+44+w} 610 ${x-44+w} 560 ${x+w*.6} 500`);});cap(t,0);}});
+</script></body></html>

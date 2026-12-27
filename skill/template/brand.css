@@ -1,0 +1,15 @@
+/* BRAND. Use #rrggbb: the motor reads these values for the caption and the background.
+   Fonts: put the files in fonts/ with weights 500, 600 and 700 and turn on the lines below. */
+/* @font-face{font-family:'F';src:url('fonts/brand-700.ttf');font-weight:700}
+   @font-face{font-family:'F';src:url('fonts/brand-600.ttf');font-weight:600}
+   @font-face{font-family:'F';src:url('fonts/brand-500.ttf');font-weight:500} */
+:root{
+  --accent:#0F766E;   /* action, spoken word in the caption, background of the ending */
+  --head:#14302D;     /* titles and caption */
+  --ink:#1D2625;      /* text */
+  --muted:#5B6866;    /* secondary text */
+  --line:#E1E7E6;     /* dividers */
+  --tile:#E8F3F1;     /* background of icons */
+  --ok:#15803D;       /* confirmation */
+  --day:#F6F9F8; --dusk:#4F7F7A; --night:#0D1F1D; /* background: day, transition and night */
+}

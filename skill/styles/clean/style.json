@@ -1,0 +1,12 @@
+{
+  "name": "Clean",
+  "use": "App, service, tutorial",
+  "avoid": "Long emotional stories",
+  "font": "the brand's",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Limpo",
+    "use": "App, serviço, tutorial",
+    "avoid": "História emocional longa"
+  }
+}

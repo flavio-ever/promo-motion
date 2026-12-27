@@ -1,0 +1,55 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "characters": 183,
+  "inputs": [
+    {
+      "paragraph": 1,
+      "speaker": "narrator",
+      "text": "Your plant just texted you.",
+      "voice_id": "15CVCzDByBinCIoCblXo"
+    },
+    {
+      "paragraph": 2,
+      "speaker": "fern",
+      "text": "Hey. I'm thirsty.",
+      "voice_id": "a5zfmqTslZJBP0jutmVY"
+    },
+    {
+      "paragraph": 3,
+      "speaker": "narrator",
+      "text": "You saw it. And forgot.",
+      "voice_id": "15CVCzDByBinCIoCblXo"
+    },
+    {
+      "paragraph": 4,
+      "speaker": "fern",
+      "text": "Hello? Are you alive?",
+      "voice_id": "a5zfmqTslZJBP0jutmVY"
+    },
+    {
+      "paragraph": 5,
+      "speaker": "narrator",
+      "text": "With Regar, your phone reminds you.",
+      "voice_id": "15CVCzDByBinCIoCblXo"
+    },
+    {
+      "paragraph": 6,
+      "speaker": "narrator",
+      "text": "Watered? One tap.",
+      "voice_id": "15CVCzDByBinCIoCblXo"
+    },
+    {
+      "paragraph": 7,
+      "speaker": "fern",
+      "text": "Finally!",
+      "voice_id": "a5zfmqTslZJBP0jutmVY"
+    },
+    {
+      "paragraph": 8,
+      "speaker": "narrator",
+      "text": "Regar. Never leave a plant on read.",
+      "voice_id": "15CVCzDByBinCIoCblXo"
+    }
+  ]
+}

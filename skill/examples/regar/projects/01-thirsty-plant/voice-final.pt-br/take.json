@@ -1,0 +1,55 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "pt",
+  "characters": 170,
+  "inputs": [
+    {
+      "paragraph": 1,
+      "speaker": "narrator",
+      "text": "Sua planta mandou mensagem.",
+      "voice_id": "36rVQA1AOIPwpA3Hg1tC"
+    },
+    {
+      "paragraph": 2,
+      "speaker": "samambaia",
+      "text": "Oi. Tô com sede.",
+      "voice_id": "r2fkFV8WAqXq2AqBpgJT"
+    },
+    {
+      "paragraph": 3,
+      "speaker": "narrator",
+      "text": "Você viu. E esqueceu.",
+      "voice_id": "36rVQA1AOIPwpA3Hg1tC"
+    },
+    {
+      "paragraph": 4,
+      "speaker": "samambaia",
+      "text": "Oi? Tá vivo aí?",
+      "voice_id": "r2fkFV8WAqXq2AqBpgJT"
+    },
+    {
+      "paragraph": 5,
+      "speaker": "narrator",
+      "text": "Com o Regar, o celular lembra você.",
+      "voice_id": "36rVQA1AOIPwpA3Hg1tC"
+    },
+    {
+      "paragraph": 6,
+      "speaker": "narrator",
+      "text": "Regou? Um toque.",
+      "voice_id": "36rVQA1AOIPwpA3Hg1tC"
+    },
+    {
+      "paragraph": 7,
+      "speaker": "samambaia",
+      "text": "Agora sim!",
+      "voice_id": "r2fkFV8WAqXq2AqBpgJT"
+    },
+    {
+      "paragraph": 8,
+      "speaker": "narrator",
+      "text": "Regar. Sua planta lembra você.",
+      "voice_id": "36rVQA1AOIPwpA3Hg1tC"
+    }
+  ]
+}

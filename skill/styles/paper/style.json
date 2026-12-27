@@ -1,0 +1,12 @@
+{
+  "name": "Paper cut",
+  "use": "Food, crafts, kids, warm stories",
+  "avoid": "Banking, legal, urgency",
+  "font": "Grandstander",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Recorte de papel",
+    "use": "Comida, artesanato, criança, história afetuosa",
+    "avoid": "Banco, jurídico, urgência"
+  }
+}

@@ -1,0 +1,9 @@
+@font-face{font-family:'S';src:url(font.woff2);font-weight:500 800}
+#stage{font-family:'S','F',sans-serif}
+/* cut paper: hard shadows, warm texture, 12 poses per second like stop motion */
+:root{--fps:12;--day:#F4E6CF;--dusk:#A8685A;--night:#2C2338;--tile:#EAD9BD}
+.blob{display:none}#bg::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22480%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.09%22 numOctaves=%223%22 seed=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .05  0 0 0 .16 0%22/%3E%3C/filter%3E%3Crect width=%22480%22 height=%22480%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E")}
+.push,.card,.photo{border-radius:14px;background-color:#FFFaf0;box-shadow:5px 7px 0 rgba(72,40,18,.20),14px 22px 0 rgba(72,40,18,.10)}.push{rotate:-1.4deg}.card{rotate:.8deg}
+.card .btn{border-radius:12px;box-shadow:4px 6px 0 rgba(72,40,18,.25)}.push .ap{rotate:4deg}
+.art>*{filter:drop-shadow(7px 10px 0 rgba(72,40,18,.24))}
+#cap{font-weight:800;font-size:72px;letter-spacing:-1px}.figure b{font-weight:800}

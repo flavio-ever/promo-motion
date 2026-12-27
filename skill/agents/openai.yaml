@@ -1,0 +1,7 @@
+interface:
+  display_name: "Promo motion"
+  short_description: "Make short vertical videos with script, voice and motion"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#FF5436"
+  default_prompt: "Use $promo-motion to make a short vertical video about this subject."

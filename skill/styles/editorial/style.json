@@ -1,0 +1,12 @@
+{
+  "name": "Editorial",
+  "use": "Data, consulting, architecture, news",
+  "avoid": "Humor, children",
+  "font": "Inter Tight",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Editorial",
+    "use": "Dados, consultoria, arquitetura, notícia",
+    "avoid": "Humor, público infantil"
+  }
+}

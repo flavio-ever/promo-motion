@@ -1,0 +1,12 @@
+{
+  "name": "Notebook",
+  "use": "Explainers, tips, study, behind the scenes",
+  "avoid": "Luxury, products that must look finished",
+  "font": "Patrick Hand",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Caderno",
+    "use": "Explicação, dica, estudo, bastidor",
+    "avoid": "Luxo, produto que precisa parecer pronto"
+  }
+}

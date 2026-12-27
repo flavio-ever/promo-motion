@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Complete, neutral example: fictional brand, two voices (narrator and fern), sound from the synthesizer, in English and in Portuguese (?lang=pt-br). -->
+<html lang="en" data-app="Regar"><head><meta charset="utf-8"><title>Thirsty plant</title>
+<link rel="stylesheet" href="../../../../../../motor/motor.css"><link rel="stylesheet" href="../../../../brand/brand.css">
+<style>
+#pc{top:210px;height:1130px;padding:52px;overflow:hidden}
+#pc .tl{font-size:60px;font-weight:700;color:var(--head);letter-spacing:-1px;line-height:1.1}#pc .mt{font-size:38px;font-weight:500;color:var(--muted);margin-top:8px}
+#pc .btn{position:absolute;left:52px;right:52px;bottom:52px;overflow:hidden}
+#cta{position:absolute;inset:0;background:var(--accent);color:#fff;text-align:center;z-index:70}#cta>div{position:absolute;left:60px;right:60px}
+#cta .site{left:50%;right:auto;width:600px;margin-left:-300px;height:132px;border-radius:40px;background:#fff;color:var(--accent);font-size:54px;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="stage"></div>
+<script src="../../../../../../motor/motor.js"></script><script>M.load('cues')</script>
+<script>
+const {inv,lerp,smooth,into,spring,mix,el,show,icon,at,token,alpha}=M, D=.3;
+/* what changes with the language: speech has another rhythm, so the times (voice + D) change too */
+const {TOTAL,T,...X}=M.pick({
+ en:{TOTAL:19.4,T:{msg:1.0,ans:3.7,read:4.2,night:5.1,hi:6.84,alive:7.84,push:9.1,card:11.3,tap:12.8,back:13.85,yes:14.23,cta:15.28},
+  name:'Fern',m:['Hey. I’m thirsty.','On my way!','Hello?','Are you alive?','Finally!'],typing:'typing…',alert:'Time to water',dose:'Fern: 7 oz today.',place:'Living room, by the window',button:'Watered',done:'Watered today',closing:'Never leave a plant on read.',site:'example.com'},
+ pt:{TOTAL:17.9,T:{msg:1.05,ans:3.85,read:4.46,night:5.25,hi:7.1,alive:7.8,push:8.95,card:10.65,tap:11.85,back:12.95,yes:13.34,cta:14.45},
+  name:'Samambaia',m:['Oi. Tô com sede.','Já vou!','Oi?','Tá vivo aí?','Agora sim!'],typing:'digitando…',alert:'Hora de regar',dose:'Samambaia: 200 ml hoje.',place:'Sala, perto da janela',button:'Reguei',done:'Regada hoje',closing:'Sua planta lembra você.',site:'exemplo.com'}});
+
+const bg=M.background([{c:alpha(token('accent'),.22),w:820,x:140,y:480},{c:'rgba(120,190,120,.20)',w:720,x:960,y:1250},{c:'rgba(255,190,92,.22)',w:660,x:820,y:210}]);
+const LOGO=(s,a='#0E7C5A',b='#fff')=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="${a}"/><path d="M50 80V46M50 62C30 62 22 50 22 32c20 0 28 12 28 30zM50 54c18 0 28-12 28-28-18 0-28 10-28 28z" fill="${b}" stroke="${b}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+
+/* the plant: 1 is wilted, drooping and yellow; 0 stands up */
+const LEAF=[[-64,.80],[-40,.96],[-17,1.06],[8,1.12],[30,1.0],[52,.90],[72,.74]];
+function plant(face){const id='p'+Math.random().toString(36).slice(2,6);
+  return {html:`<svg width="100%" height="100%" viewBox="-300 -330 600 620" id="${id}" style="overflow:visible"><g>${LEAF.map(()=>`<g class="lf"><path d="M0 0C-58-74-50-208 0-290 50-208 58-74 0 0Z"/><path d="M0-8V-236M0-70l-24-26M0-70l24-26M0-124l-28-28M0-124l28-28M0-178l-20-22M0-178l20-22" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/></g>`).join('')}</g><path d="M-122 0H122L98 210Q94 236 66 236H-66Q-94 236-98 210Z" fill="#D9774F"/><rect x="-142" y="-22" width="284" height="58" rx="20" fill="#E98D63"/>${face?'<g class="fc" fill="#5B2A17"><circle cx="-38" cy="104" r="11"/><circle cx="38" cy="104" r="11"/><path class="mo" fill="none" stroke="#5B2A17" stroke-width="9" stroke-linecap="round"/></g>':''}</svg>`,
+    bind(root){const s=root.querySelector('#'+id),L=[...s.querySelectorAll('.lf')],mo=s.querySelector('.mo');return (w,t)=>{L.forEach((g,i)=>{const [a,k]=LEAF[i],d=Math.sign(a)*lerp(0,62,w)+Math.sin(t*1.6+i)*lerp(2.2,.8,w);g.setAttribute('transform',`rotate(${a*lerp(1,1.12,w)+d}) scale(${k*lerp(1,.90,w)})`);g.firstChild.setAttribute('fill',mix(i%2?'#2F9A5F':'#23824F',i%2?'#B9A24A':'#A08C3C',w));});if(mo)mo.setAttribute('d',`M-26 ${lerp(134,152,w)}Q0 ${lerp(160,132,w)} 26 ${lerp(134,152,w)}`);};}};}
+
+/* 1 · the chat */
+const av=plant(false),cam=el('');cam.id='cam';cam.dataset.bleed='';
+const A=M.phone(cam,{x:160,y:120,w:760,h:1290}),wa=M.whatsapp(A,{name:X.name,avatar:`<div style="background:#DDF0E4;width:84px;height:84px;padding:6px">${av.html}</div>`});
+const avatar=av.bind(wa.hd),m1=wa.message('in',X.m[0],'14:31'),m2=wa.message('out',X.m[1],'14:32'),m3=wa.message('in',X.m[2],'09:10'),m4=wa.message('in',X.m[3],'22:40'),m5=wa.message('in',X.m[4],'08:03');
+/* 2 · the reminder and the plant */
+const push=M.push(null,{app:LOGO(100),title:X.alert,body:X.dose});
+const pl=plant(true),card=el('card',null,`<div class="tl">${X.name}</div><div class="mt">${X.place}</div><div style="position:absolute;left:130px;top:196px;width:640px;height:660px">${pl.html}</div><div class="btn"><span></span></div>`);card.id='pc';
+const leaves=pl.bind(card),btn=card.querySelector('.btn'),lab=btn.firstChild,tap=el('tap'),drops=M.confetti(46,['#4FB3E8','#8CD3F5','#2F9A5F','#7FE3BE']);
+/* 3 · ending */
+const cta=el('');cta.id='cta';const c=[el('',cta,LOGO(250,'#fff','#0E7C5A'),'top:560px;display:flex;justify-content:center'),el('',cta,'Regar','top:850px;font-size:170px;font-weight:700;letter-spacing:-5px;line-height:1.1'),el('',cta,X.closing,'top:1060px;font-size:64px;font-weight:600'),el('site',cta,X.site,'top:1210px')];
+
+/* the plant's words are already in the bubble, and the ending's on the screen: no repeated caption */
+const caption=M.captions(CUES,D,c=>c.who!=='narrator'||c.sg===7);let move;
+function setup(){[m1,m2,m3,m4,m5].forEach(m=>m.measure());wa.keyboard(0);const b=1190;
+  move=M.camera(cam,[[0,430,360,1.9],[T.msg-.6,430,360,1.96],[T.msg,470,b-40,1.62],[T.ans-.2,470,b-40,1.70],[T.ans+.4,540,b-60,1.40],[T.night-.1,540,b-60,1.44],[T.night+.8,540,b-250,1.10],[T.push-.1,540,b-250,1.14],[T.back-.1,540,b-250,1.14],[T.back+.7,540,b-170,1.40],[T.cta,540,b-170,1.43]],800);}
+function seek(t){
+  const mood=smooth(inv(t,T.night,T.hi))*(1-smooth(inv(t,T.push-.1,T.push+.5))),late=t>T.back-.1;
+  bg(t,mood);
+  /* chat */
+  {const q=into(inv(t,T.card-.1,T.card+.25)),p=spring(inv(t,T.back,T.back+.6));move(t);show(cam,late?inv(t,T.back,T.back+.1):1-inv(t,T.card+.2,T.card+.26));A.d.style.transform=`translateY(${late?(1-p)*1500:q*1500}px)`;
+   m1.set(inv(t,T.msg-.25,T.msg+.2));m2.set(inv(t,T.ans,T.ans+.4),inv(t,T.read,T.read+.15));m3.set(inv(t,T.hi,T.hi+.4));m4.set(inv(t,T.alive,T.alive+.4));m5.set(inv(t,T.yes,T.yes+.45));
+   wa.status((late&&t<T.yes)||t<T.msg?X.typing:'online',late?1:1-inv(t,T.night+.4,T.night+.8));wa.type('',t%1.06<.5,null);avatar(late?0:smooth(inv(t,T.night,T.hi+.5)),t);
+   A.clock(late?8*60+3:t<T.night?14*60+31+Math.floor(inv(t,0,T.ans)):lerp(14*60+32,3*24*60+8*60+2,smooth(inv(t,T.night,T.push-.2))));}
+  M.drop(push,t,T.push,{y:330,b:T.card-.28});
+  /* card */
+  M.rise(card,t,T.card,T.back-.1,1500);
+  {const up=spring(inv(t,T.tap+.15,T.tap+1.1)),done=t>T.tap+.05;leaves(1-up,t);const s=done?X.done:X.button;if(lab.textContent!==s)lab.textContent=s;
+   btn.style.background=done?token('tile'):'';btn.style.color=done?token('accent'):'';btn.style.transform=`scale(${1-.05*Math.sin(Math.PI*inv(t,T.tap-.08,T.tap+.18))})`;
+   tap.style.left='640px';tap.style.top=at(btn,M.stage).y+'px';M.tap(tap,t,T.tap);drops(t,T.tap+.1,T.back);}
+  /* ending: the wave comes out of the plant's reply */
+  const lt=t-T.cta;show(cta,lt>=0?1:0);cta.style.clipPath=`circle(${smooth(inv(lt,0,.5))*2100}px at 330px 990px)`;
+  c.forEach((e,i)=>{const a=.15+i*.28,p=spring(inv(lt,a,a+.65));show(e,inv(lt,a,a+.14));e.style.transform=`translateY(${(1-p)*70}px)`;});
+  caption(t,mood);
+}
+M.run({total:TOTAL,setup,seek});
+</script></body></html>

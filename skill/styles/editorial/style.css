@@ -1,0 +1,8 @@
+@font-face{font-family:'S';src:url(font.woff2);font-weight:500 800}
+#stage{font-family:'S','F',sans-serif}
+/* magazine page: white, black, one color; size and space do the work */
+:root{--day:#FFFFFF;--dusk:#8B8B8B;--night:#0B0B0B;--head:#0B0B0B;--ink:#0B0B0B;--muted:#5C5C5C;--line:#0B0B0B;--tile:#F1F1F1}
+.blob{display:none}#bg::after{content:'';position:absolute;left:80px;right:80px;top:1392px;height:8px;background:#0B0B0B}
+.push,.card,.photo{border-radius:0;box-shadow:none;background:#fff;border-top:8px solid #0B0B0B;border-bottom:3px solid #0B0B0B}.push{padding-inline:0}.card .btn{border-radius:0}.push .ok{right:0}
+.art .c2,.art .c3{fill:#0B0B0B}.art .c4{fill:#E9E9E9}.art .c5{fill:#0B0B0B}.art .line{stroke:#0B0B0B}
+#cap{left:80px;width:920px;text-align:left;font-weight:800;font-size:92px;line-height:1.0;letter-spacing:-2.5px;word-spacing:8px}#cap span{margin:0}.push .h{font-weight:800;font-size:58px;letter-spacing:-1.5px;word-spacing:4px}

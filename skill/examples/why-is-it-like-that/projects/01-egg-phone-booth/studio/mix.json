@@ -1,0 +1,14 @@
+{"total": 29.3, "voice": {"file": "../voice-final/voice.mp3", "delay": 0.3}, "music": {"file": "../music/track.mp3", "gain": -9, "fadeOut": 0.6},
+  "sfx": [
+    {"file": "../sfx/pop.mp3", "at": 0.05, "gain": -10},
+    {"file": "../sfx/drop.mp3", "at": 1.25, "gain": -9},
+    {"file": "../sfx/whoosh.mp3", "at": 3.05, "gain": -15},
+    {"file": "../sfx/riser.mp3", "at": 5.0, "gain": -17},
+    {"file": "../sfx/impact.mp3", "at": 7.8, "gain": -13},
+    {"file": "../sfx/drop.mp3", "at": 12.8, "gain": -15},
+    {"file": "../sfx/drop.mp3", "at": 13.6, "gain": -15},
+    {"file": "../sfx/whoosh.mp3", "at": 15.55, "gain": -15},
+    {"file": "../sfx/tick.mp3", "at": 20.5, "gain": -15},
+    {"file": "../sfx/whoosh.mp3", "at": 20.8, "gain": -15},
+    {"file": "../sfx/pop.mp3", "at": 24.85, "gain": -13}
+  ] }

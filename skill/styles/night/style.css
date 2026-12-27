@@ -1,0 +1,9 @@
+@font-face{font-family:'S';src:url(font.woff2);font-weight:500 700}
+#stage{font-family:'S','F',sans-serif}
+/* documentary at night: one light, deep shadow, film grain */
+:root{--day:#1B1E27;--dusk:#0F1116;--night:#0C0E13;--head:#F6EFE2;--ink:#F6EFE2;--muted:#B5AC9C;--tile:#23262F;--line:#3A3E49;--accent-night:#FFC46B}
+.blob{opacity:.5!important}#bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 620px 760px at 50% 46%,rgba(255,196,107,.42),transparent 72%)}
+#stage::after{content:'';position:absolute;inset:0;z-index:90;pointer-events:none;background:radial-gradient(ellipse 900px 1250px at 50% 46%,transparent 55%,rgba(0,0,0,.42)),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22480%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 seed=%225%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .05  0 0 0 .22 0%22/%3E%3C/filter%3E%3Crect width=%22480%22 height=%22480%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E")}
+.push,.card{background:rgba(38,41,51,.92);border-radius:30px;box-shadow:0 0 0 2px rgba(255,255,255,.08) inset,0 40px 90px rgba(0,0,0,.6)}.photo{border-radius:10px}
+.art{filter:brightness(.95) saturate(.9) drop-shadow(0 50px 46px rgba(0,0,0,.65))}.art .c4{fill:#2B2620}.art .line{stroke:#F6EFE2;stroke-opacity:.5}
+#cap{font-weight:600;font-size:74px;letter-spacing:-1px;line-height:1.12}.push .h{font-size:52px;font-weight:600}

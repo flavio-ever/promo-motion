@@ -1,0 +1,8 @@
+@font-face{font-family:'S';src:url(font.woff2);font-weight:500 700}
+#stage{font-family:'S','F',sans-serif}
+/* modeling clay: thick, soft light from the top left, 12 poses per second */
+:root{--fps:12;--day:#FFE3D3;--dusk:#B77AA0;--night:#3A2350;--head:#4A2545;--ink:#4A2545;--muted:#7C5474}
+.blob{filter:blur(40px)}
+.push,.card,.photo{border-radius:64px;background:#FFF8F2;box-shadow:inset 0 -14px 22px rgba(120,60,80,.20),inset 0 12px 18px #fff,0 26px 40px rgba(120,60,80,.26)}.card .btn{border-radius:60px;box-shadow:inset 0 -12px 18px rgba(0,0,0,.22),inset 0 10px 14px rgba(255,255,255,.35)}
+.art{filter:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22f%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeGaussianBlur in=%22SourceAlpha%22 stdDeviation=%2211%22 result=%22b%22/%3E%3CfeDiffuseLighting in=%22b%22 surfaceScale=%229%22 diffuseConstant=%221.05%22 lighting-color=%22%23ffffff%22 result=%22l%22%3E%3CfeDistantLight azimuth=%22235%22 elevation=%2258%22/%3E%3C/feDiffuseLighting%3E%3CfeComposite in=%22SourceGraphic%22 in2=%22l%22 operator=%22arithmetic%22 k1=%221.12%22 k2=%22.04%22 result=%22m%22/%3E%3CfeComposite in=%22m%22 in2=%22SourceAlpha%22 operator=%22in%22/%3E%3C/filter%3E%3C/svg%3E#f") drop-shadow(0 26px 22px rgba(120,60,80,.30))}.art .line{stroke-width:34}
+#cap{font-size:76px;letter-spacing:-.5px}.push .h{font-size:50px}

@@ -1,0 +1,13 @@
+{
+  "music": { "track-pt": { "synth": { "bpm": 100, "seconds": 17.9, "lift": 8.95, "key": "D" } },
+    "track": { "synth": { "bpm": 100, "seconds": 19.4, "lift": 9.1, "key": "D" } } },
+  "sfx": {
+    "message": { "synth": "message" },
+    "pop": { "synth": "pop" },
+    "notice": { "synth": "notice" },
+    "tap": { "synth": "tap" },
+    "drop": { "synth": "drop" },
+    "success": { "synth": "success" },
+    "whoosh": { "synth": "whoosh" }
+  }
+}

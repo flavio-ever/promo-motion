@@ -1,0 +1,9 @@
+@font-face{font-family:'S';src:url(font.woff2);font-weight:500 700}
+#stage{font-family:'S','F',sans-serif}
+/* old video game: square blocks, few colors, 10 poses per second */
+:root{--fps:10;--day:#BFE3F2;--dusk:#5B5FA8;--night:#181A3A;--head:#1B1C3A;--ink:#1B1C3A;--muted:#474A73}
+.blob{display:none}#bg::after{content:'';position:absolute;inset:0;background:conic-gradient(rgba(255,255,255,.30) 25%,transparent 0 50%,rgba(255,255,255,.30) 0 75%,transparent 0) 0 0/96px 96px}
+.push,.card,.photo{border-radius:0;background:#fff;box-shadow:0 0 0 12px #1B1C3A,0 -12px 0 12px #1B1C3A inset,0 0 0 0 #000,16px 28px 0 6px rgba(27,28,58,.28);clip-path:none}.card .btn{border-radius:0;box-shadow:0 -12px 0 rgba(0,0,0,.25) inset}.push{border:0;box-shadow:0 0 0 12px #1B1C3A,18px 28px 0 6px rgba(27,28,58,.28)}.push .ok{border-radius:0}
+.art{filter:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeFlood x=%225%22 y=%225%22 width=%222%22 height=%222%22/%3E%3CfeComposite width=%2212%22 height=%2212%22/%3E%3CfeTile result=%22a%22/%3E%3CfeComposite in=%22SourceGraphic%22 in2=%22a%22 operator=%22in%22/%3E%3CfeMorphology operator=%22dilate%22 radius=%226%22/%3E%3C/filter%3E%3C/svg%3E#f")}
+#cap{font-size:78px;letter-spacing:0;text-shadow:0 0 0 #fff}.push .h{font-size:52px}.tap{border-radius:0}
+#stage{font-variant-ligatures:none}

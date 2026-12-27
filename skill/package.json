@@ -1,0 +1,13 @@
+{
+  "name": "promo-motion-skill",
+  "private": true,
+  "type": "module",
+  "description": "Tools of the promo-motion skill",
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "scripts": {
+    "test": "node tools/test.mjs"
+  },
+  "license": "SEE LICENSE IN ../LICENSE.md"
+}

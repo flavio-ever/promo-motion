@@ -1,0 +1,9 @@
+@font-face{font-family:'S';src:url(font.woff2);font-weight:400 800}
+#stage{font-family:'S','F',sans-serif}
+/* pen on ruled paper: wobbly outline, marker for the color, 8 poses per second so the line breathes */
+:root{--fps:8;--day:#FCFBF4;--dusk:#8C93A8;--night:#1E2436;--head:#1F2A44;--ink:#1F2A44;--muted:#4A5672}
+.blob{display:none}#bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 118px,#E58A8A 118px 122px,transparent 122px),repeating-linear-gradient(transparent 0 76px,#BFD3EA 76px 79px)}
+.push,.card,.photo{background:#FCFBF4;border:6px solid var(--ink);border-radius:26px 40px 22px 44px;box-shadow:none;filter:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22f%22 x=%22-5%25%22 y=%22-5%25%22 width=%22110%25%22 height=%22110%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.018%22 numOctaves=%222%22 seed=%224%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%229%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E%3C/filter%3E%3C/svg%3E#f")}
+.card .btn{background:none;border:6px solid var(--ink);color:var(--ink);background-image:linear-gradient(var(--accent),var(--accent));background-size:100% 100%;color:#fff}.push .ok{box-shadow:none}
+.art{filter:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22f%22 x=%22-5%25%22 y=%22-5%25%22 width=%22110%25%22 height=%22110%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.018%22 numOctaves=%222%22 seed=%224%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%229%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E%3C/filter%3E%3C/svg%3E#f")}.art>*{stroke:var(--ink);stroke-width:8;stroke-linejoin:round;stroke-linecap:round;fill-opacity:.42}.art .line{fill:none}
+#cap{font-size:84px;font-weight:400;letter-spacing:0;line-height:1.05}.push .h{font-size:56px;font-weight:400}.push .b{font-size:44px;line-height:1.1}.push .k{font-size:34px}

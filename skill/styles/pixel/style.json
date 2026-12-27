@@ -1,0 +1,12 @@
+{
+  "name": "Pixel",
+  "use": "Games, tech, nostalgia, young audience",
+  "avoid": "Health, luxury, small text",
+  "font": "Pixelify Sans",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Pixel",
+    "use": "Jogo, tecnologia, nostalgia, público jovem",
+    "avoid": "Saúde, luxo, texto miúdo"
+  }
+}

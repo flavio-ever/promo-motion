@@ -1,0 +1,7 @@
+{
+  "name": "BRAND",
+  "site": "",
+  "language": "en",
+  "style": "clean",
+  "voice": { "name": "", "id": "", "model": "eleven_v3" }
+}

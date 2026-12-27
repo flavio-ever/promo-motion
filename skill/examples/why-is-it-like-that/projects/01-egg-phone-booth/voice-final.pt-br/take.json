@@ -1,0 +1,49 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "pt",
+  "characters": 348,
+  "inputs": [
+    {
+      "paragraph": 1,
+      "speaker": "narrator",
+      "text": "Por que o orelhão tinha forma de ovo?",
+      "voice_id": "GIuLCSVfgJaUuh7hYOY8"
+    },
+    {
+      "paragraph": 2,
+      "speaker": "narrator",
+      "text": "Porque falar ao telefone na rua era difícil. O barulho entrava na ligação.",
+      "voice_id": "GIuLCSVfgJaUuh7hYOY8"
+    },
+    {
+      "paragraph": 3,
+      "speaker": "narrator",
+      "text": "Em 1971, a arquiteta Chu Ming Silveira partiu de um ovo.",
+      "voice_id": "GIuLCSVfgJaUuh7hYOY8"
+    },
+    {
+      "paragraph": 4,
+      "speaker": "narrator",
+      "text": "A curva joga o barulho para fora. E a conversa fica dentro.",
+      "voice_id": "GIuLCSVfgJaUuh7hYOY8"
+    },
+    {
+      "paragraph": 5,
+      "speaker": "narrator",
+      "text": "Deu certo. Em 2001, eram mais de 1 milhão e 300 mil.",
+      "voice_id": "GIuLCSVfgJaUuh7hYOY8"
+    },
+    {
+      "paragraph": 6,
+      "speaker": "narrator",
+      "text": "Em janeiro de 2026, restavam 38 mil.",
+      "voice_id": "GIuLCSVfgJaUuh7hYOY8"
+    },
+    {
+      "paragraph": 7,
+      "speaker": "narrator",
+      "text": "E você ainda reconhece pela forma.",
+      "voice_id": "GIuLCSVfgJaUuh7hYOY8"
+    }
+  ]
+}

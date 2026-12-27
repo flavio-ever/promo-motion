@@ -1,0 +1,49 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "characters": 358,
+  "inputs": [
+    {
+      "paragraph": 1,
+      "speaker": "narrator",
+      "text": "Why did Brazil's phone booths look like eggs?",
+      "voice_id": "G17SuINrv2H9FC6nvetn"
+    },
+    {
+      "paragraph": 2,
+      "speaker": "narrator",
+      "text": "Because calling from the street was hard. Noise got into the call.",
+      "voice_id": "G17SuINrv2H9FC6nvetn"
+    },
+    {
+      "paragraph": 3,
+      "speaker": "narrator",
+      "text": "In 1971, architect Chu Ming Silveira started from an egg.",
+      "voice_id": "G17SuINrv2H9FC6nvetn"
+    },
+    {
+      "paragraph": 4,
+      "speaker": "narrator",
+      "text": "The curve throws the noise out. And the conversation stays in.",
+      "voice_id": "G17SuINrv2H9FC6nvetn"
+    },
+    {
+      "paragraph": 5,
+      "speaker": "narrator",
+      "text": "It worked. In 2001, there were over 1.3 million.",
+      "voice_id": "G17SuINrv2H9FC6nvetn"
+    },
+    {
+      "paragraph": 6,
+      "speaker": "narrator",
+      "text": "By January 2026, only 38 thousand were left.",
+      "voice_id": "G17SuINrv2H9FC6nvetn"
+    },
+    {
+      "paragraph": 7,
+      "speaker": "narrator",
+      "text": "And you still know one by its shape.",
+      "voice_id": "G17SuINrv2H9FC6nvetn"
+    }
+  ]
+}

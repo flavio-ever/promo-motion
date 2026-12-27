@@ -1,0 +1,61 @@
+{
+  "title": "Why did Brazil’s phone booths look like eggs?",
+  "status": "Done",
+  "theme": "The shape of the orelhão, Brazil’s phone booth",
+  "pain": "Every Brazilian has seen one, few know why it looks like that",
+  "hook": "An egg becomes a phone booth",
+  "turn": "In 1971, Chu Ming Silveira starts from an egg",
+  "voice": "Christopher",
+  "scenes": [
+    "An egg gets an opening, a phone and a pole",
+    "A phone with no cover, waves of noise and \"Hello?\"",
+    "The phone gives way to the egg, with the year and the name",
+    "Noise hits the curve and bounces; speech stays below",
+    "120 booths fill the screen, with the number and its source",
+    "The drawings vanish until 3 are left",
+    "The outline alone, then the name of the channel"
+  ],
+  "publish": {
+    "TikTok": "You have seen this shape and never knew why. #history #design #brazil",
+    "Shorts": "Why did Brazil’s phone booths look like eggs?",
+    "Cover": "1.6 s: half egg, half phone booth"
+  },
+  "sources": [
+    "BBC News Brasil, via O Povo, 7 Dec 2025 (in Portuguese): 1971 design, egg shape chosen for its acoustics, noise reflected outwards. https://www.opovo.com.br/agencia/bbc/2025/12/07/a-inusitada-origem-do-orelhao-que-virou-estrela-em-o-agente-secreto.html",
+    "Times Brasil, 23 Feb 2026, with Anatel data (in Portuguese): peak of 1,378,700 in 2001 and 38 thousand in January 2026. https://timesbrasil.com.br/brasil/lembra-dos-orelhoes-eles-devem-desaparecer-do-brasil-ate-2028/",
+    "Olhar Digital, 20 Jan 2026 (in Portuguese): about 38 thousand left. https://olhardigital.com.br/2026/01/20/pro/anatel-comeca-a-recolher-ultimos-orelhoes-das-ruas-do-brasil/",
+    "Left out because sources disagree: the date of the first installations (January or April 1972)."
+  ],
+  "languages": {
+    "pt-br": {
+      "title": "Por que o orelhão tinha forma de ovo?",
+      "status": "Pronto",
+      "theme": "A forma do orelhão",
+      "pain": "Todo mundo já viu, quase ninguém sabe o motivo",
+      "hook": "Um ovo vira orelhão",
+      "turn": "Em 1971, Chu Ming Silveira parte de um ovo",
+      "sources": [
+        "BBC News Brasil, via O Povo, 07/12/2025: projeto de 1971, forma de ovo escolhida pela acústica, ruído refletido para fora. https://www.opovo.com.br/agencia/bbc/2025/12/07/a-inusitada-origem-do-orelhao-que-virou-estrela-em-o-agente-secreto.html",
+        "Times Brasil, 23/02/2026, com dados da Anatel: pico de 1.378.700 em 2001 e 38 mil em janeiro de 2026. https://timesbrasil.com.br/brasil/lembra-dos-orelhoes-eles-devem-desaparecer-do-brasil-ate-2028/",
+        "Olhar Digital, 20/01/2026: cerca de 38 mil restantes. https://olhardigital.com.br/2026/01/20/pro/anatel-comeca-a-recolher-ultimos-orelhoes-das-ruas-do-brasil/",
+        "Fora do vídeo por divergência: a data das primeiras instalações (as fontes citam janeiro e abril de 1972)."
+      ],
+      "scenes": [
+        "Um ovo ganha abertura, telefone e poste",
+        "Um telefone sem proteção, ondas de barulho e \"Alô?\"",
+        "O telefone dá lugar ao ovo, com o ano e o nome",
+        "O barulho bate na curva e volta; a fala fica embaixo",
+        "120 orelhões enchem a tela, com o número e a fonte",
+        "Os desenhos somem até sobrarem 3",
+        "O contorno sozinho, depois o nome do canal"
+      ],
+      "publish": {
+        "TikTok": "Você já usou um e nunca soube o motivo da forma. #historia #design #brasil",
+        "Shorts": "Por que o orelhão tinha forma de ovo?",
+        "Capa": "1,6 s: metade ovo, metade orelhão"
+      },
+      "voice": "Lucas",
+      "brand": "Por que é assim?"
+    }
+  }
+}

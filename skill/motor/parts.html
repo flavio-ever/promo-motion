@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Catalog: one part per second. node tools/sheet.mjs motor/parts.html parts.jpg 0.9:7.9:1 4 420 -->
+<html lang="en" data-app="Your app"><head><meta charset="utf-8"><title>Parts of the motor</title>
+<link rel="stylesheet" href="motor.css"><link rel="stylesheet" href="../examples/regar/brand/brand.css"></head><body><div id="stage"></div>
+<script src="motor.js"></script>
+<script>
+const {el,show,lerp,token,alpha,spring,inv}=M,bg=M.background([{c:alpha(token('accent'),.22),w:820,x:140,y:480},{c:'rgba(255,190,92,.22)',w:660,x:820,y:210}]);
+const P=Array.from({length:8},()=>el('',null,null,'position:absolute;inset:0')),APP='<svg width="100" height="100"><rect width="100" height="100" rx="28" fill="var(--accent)"/></svg>';
+const lock=M.phone(P[0],{x:160,y:120,w:760,h:1290});lock.scr.style.background='var(--night)';const push=M.push(P[0],{app:APP,title:'Phone notification',body:'Your product\'s title and text.',ok:true});push.style.top='520px';
+const ph=M.phone(P[1],{x:160,y:120,w:760,h:1290}),wa=M.whatsapp(ph,{name:'Contact',avatar:'<div style="background:#DDF0E4;width:84px;height:84px"></div>'}),a=wa.message('in','Message received','14:31'),b=wa.message('out','Reply with ticks','14:32');
+const cash=M.cash(P[2],[100,100,50,20,20,10],{y:430,unit:'NOTES'});
+const land='<svg width="900" height="1120" viewBox="0 0 900 1120"><rect width="900" height="1120" fill="#F3C98B"/><circle cx="640" cy="330" r="110" fill="#F7E6C4"/><path d="M0 640 240 420 430 600 640 390 900 640V1120H0Z" fill="#8E6A5B"/><path d="M0 800Q240 690 470 790T900 760V1120H0Z" fill="#4F6B57"/><path d="M0 960Q300 880 560 950T900 930V1120H0Z" fill="#2E4A3E"/></svg>';
+const photo=M.photo(P[3],{html:land,credit:'Photo: author, collection, year'}),fig=M.figure(P[4],{value:1280,label:'what the number means, in one sentence',source:'who measured it, year'});
+const tl=M.timeline(P[5],[['1950','What it was like before'],['1987','The change nobody expected'],['Today','How it is now']]);
+const card=el('card',P[6],'<div style="font-size:56px;font-weight:700;color:var(--head)">Product card</div><div style="font-size:38px;font-weight:500;color:var(--muted);margin:10px 0 40px">One component at a time</div><div class="btn">Action</div>','top:520px'),tap=el('tap',P[6],null,'left:640px;top:760px');
+const key=M.phone(P[7],{x:160,y:120,w:760,h:1290}),wk=M.whatsapp(key,{name:'Contact',avatar:'<div style="background:#DDF0E4;width:84px;height:84px"></div>'}),k1=wk.message('in','Keyboard and typing','14:33');
+M.run({total:8,setup(){[a,b,k1].forEach(m=>m.measure());wa.keyboard(0);wa.type('',false);},seek(t){bg(t,0);const n=Math.min(7,Math.floor(t)),u=t-n;P.forEach((p,i)=>show(p,i===n?1:0));
+  show(push,n===0?1:0);a.set(1);b.set(1,1);cash.values.forEach((_,i)=>cash.place(i,i,{y:lerp(-900,0,spring(inv(u,i*.05,.45+i*.05)))}));photo.set(u);fig.set(t,4,.6);show(fig.e,n===4?1:0);tl.go(Math.min(1.4,u*2));M.tap(tap,u,.85);show(tap,n===6&&u>.5?1:0);wk.keyboard(1);k1.set(1);const w=M.typing('writing',u,0,12);wk.type(w.text,true,w.key);}});
+</script></body></html>

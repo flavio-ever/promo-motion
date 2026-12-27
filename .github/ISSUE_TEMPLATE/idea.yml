@@ -1,0 +1,14 @@
+name: Idea
+description: A new part, format, tool or example. English or Portuguese.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: video
+    attributes: { label: Which video would it allow, description: "Describe the scene, not the function." }
+    validations: { required: true }
+  - type: textarea
+    id: today
+    attributes: { label: How you do it today }
+  - type: checkboxes
+    id: help
+    attributes: { label: Taking part, options: [{ label: I can make this change }] }

@@ -1,0 +1,12 @@
+{
+  "name": "Two-ink print",
+  "use": "Events, music, promos, strong opinions",
+  "avoid": "Health, long text",
+  "font": "Anton",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Impresso",
+    "use": "Evento, música, promoção, opinião forte",
+    "avoid": "Saúde, texto longo"
+  }
+}

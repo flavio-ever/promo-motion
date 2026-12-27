@@ -1,0 +1,10 @@
+/* Why is it like that?: fictional channel. Bricolage Grotesque, license SIL OFL 1.1 (fonts/OFL.txt). */
+@font-face{font-family:'F';src:url('fonts/bricolage-700.woff2');font-weight:700}
+@font-face{font-family:'F';src:url('fonts/bricolage-600.woff2');font-weight:600}
+@font-face{font-family:'F';src:url('fonts/bricolage-500.woff2');font-weight:500}
+:root{
+  --accent:#D4501C; --accent-night:#FFA276;
+  --head:#10283B; --ink:#1B2F3D; --muted:#526776;
+  --line:#CBD9E0; --tile:#DDE9EE; --ok:#1C7A62;
+  --day:#EAF2F5; --dusk:#4C6F86; --night:#0D1D2A;
+}

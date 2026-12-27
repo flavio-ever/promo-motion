@@ -1,0 +1,12 @@
+{
+  "name": "Clay",
+  "use": "Pets, kids, food, friendly services",
+  "avoid": "Data, serious topics",
+  "font": "Fredoka",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Massinha",
+    "use": "Pet, criança, comida, serviço simpático",
+    "avoid": "Dados, tema sério"
+  }
+}

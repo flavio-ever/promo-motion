@@ -1,0 +1,8 @@
+{
+  "music": { "track-pt": { "synth": { "bpm": 88, "seconds": 36, "lift": 10.1, "key": "G" } },
+    "track": { "synth": { "bpm": 88, "seconds": 29.3, "lift": 7.8, "key": "G" } } },
+  "sfx": {
+    "pop": { "synth": "pop" }, "whoosh": { "synth": "whoosh" }, "drop": { "synth": "drop" },
+    "riser": { "synth": "riser" }, "impact": { "synth": "impact" }, "tick": { "synth": "tick" }
+  }
+}

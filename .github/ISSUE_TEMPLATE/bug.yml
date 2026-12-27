@@ -1,0 +1,19 @@
+name: Bug
+description: Something failed or the video came out odd. English or Portuguese.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "And what you expected. For an image, say the second and paste a screenshot." }
+    validations: { required: true }
+  - type: textarea
+    id: command
+    attributes: { label: Command and message, description: "No API key and no customer data.", render: shell }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: System, placeholder: "Linux, Node 24.4, ffmpeg 7.1, NVIDIA RTX 3060" }
+    validations: { required: true }
+  - type: checkboxes
+    id: test
+    attributes: { label: Test, options: [{ label: "I ran `npm test` in the `skill` folder and told the result above" }] }

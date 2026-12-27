@@ -1,0 +1,18 @@
+name: Style
+description: A new visual style for the videos. English or Portuguese.
+labels: [style]
+body:
+  - type: textarea
+    id: look
+    attributes: { label: How it looks, description: "Background, texture, letters, shadow, movement. A technique, not an artist, studio or film." }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: Which videos it suits, and which it does not }
+    validations: { required: true }
+  - type: textarea
+    id: image
+    attributes: { label: Image, description: "Your drawing or a render of `node tools/styles.mjs gallery.jpg`." }
+  - type: checkboxes
+    id: help
+    attributes: { label: Taking part, options: [{ label: I can build this style }] }

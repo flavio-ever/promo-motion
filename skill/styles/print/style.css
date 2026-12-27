@@ -1,0 +1,9 @@
+@font-face{font-family:'S';src:url(font.woff2);font-weight:400 800}
+#stage{font-family:'S','F',sans-serif}
+/* two-ink print: dots, grain and colors slightly out of place */
+:root{--day:#F3E9D2;--dusk:#7A6A78;--night:#1D2430;--head:#1D2A38;--ink:#1D2A38}
+.blob{display:none}#bg::before{content:'';position:absolute;inset:-200px;background:radial-gradient(circle at 78% 24%,var(--accent) 0 430px,transparent 432px);opacity:.92}#bg::after{content:'';position:absolute;inset:0;background:radial-gradient(#1D2A38 3.4px,transparent 3.8px) 0 0/17px 17px;-webkit-mask:linear-gradient(200deg,transparent 30%,#000 100%);opacity:.30}
+#stage::after{content:'';position:absolute;inset:0;z-index:90;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22480%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 seed=%228%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .05  0 0 0 .26 0%22/%3E%3C/filter%3E%3Crect width=%22480%22 height=%22480%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.push,.card,.photo{border-radius:0;background:#FBF4E2;border:7px solid var(--ink);box-shadow:14px 14px 0 var(--ink)}.card .btn{border-radius:0}
+.art>*{filter:drop-shadow(9px -7px 0 rgba(29,42,56,.55))}
+#cap{text-transform:uppercase;font-weight:400;font-size:88px;line-height:1.08;letter-spacing:.5px}.push .h{font-weight:400;font-size:56px;text-transform:uppercase;letter-spacing:.5px}.push .b,.push .k{font-family:'F',sans-serif}

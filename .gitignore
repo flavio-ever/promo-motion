@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+.env
+.env.*
+.DS_Store
+# generated: the tools make them again
+out/
+frames/
+*.mp4
+*.wav
+*.mp3
+# the examples' final sound and voice stay, so the player opens and the video can be recorded right after cloning
+!skill/examples/*/projects/*/studio/anim/preview*.mp3
+!skill/examples/*/projects/*/voice-final*/voice.mp3
+# raw takes
+take-*/
+voice-aligned/
