@@ -1,0 +1,25 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: skill } }
+    env: { RENDER_GL: cpu }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Pictures of the characters, to look at
+        if: always()
+        run: mkdir -p out && node tools/sheet.mjs motor/people.html out/people.jpg 0.9:14.9:1 4 480 && node tools/styles.mjs out/styles.jpg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: skill/out }

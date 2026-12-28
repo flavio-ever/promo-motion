@@ -1,0 +1,135 @@
+{
+ "total": 25,
+ "music": {
+  "file": "../music/track.mp3",
+  "gain": -6,
+  "fadeOut": 0.8
+ },
+ "sfx": [
+  {
+   "file": "../sfx/whoosh.mp3",
+   "at": 2.2,
+   "gain": -13
+  },
+  {
+   "file": "../sfx/whoosh.mp3",
+   "at": 3.5,
+   "gain": -13
+  },
+  {
+   "file": "../sfx/whoosh.mp3",
+   "at": 4.7,
+   "gain": -13
+  },
+  {
+   "file": "../sfx/success.mp3",
+   "at": 5.1,
+   "gain": -13
+  },
+  {
+   "file": "../sfx/pop.mp3",
+   "at": 6.0,
+   "gain": -12
+  },
+  {
+   "file": "../sfx/pop.mp3",
+   "at": 6.33,
+   "gain": -12
+  },
+  {
+   "file": "../sfx/pop.mp3",
+   "at": 6.66,
+   "gain": -12
+  },
+  {
+   "file": "../sfx/pop.mp3",
+   "at": 6.99,
+   "gain": -12
+  },
+  {
+   "file": "../sfx/pop.mp3",
+   "at": 7.32,
+   "gain": -12
+  },
+  {
+   "file": "../sfx/pop.mp3",
+   "at": 7.65,
+   "gain": -12
+  },
+  {
+   "file": "../sfx/tap.mp3",
+   "at": 8.0,
+   "gain": -11
+  },
+  {
+   "file": "../sfx/tap.mp3",
+   "at": 8.55,
+   "gain": -11
+  },
+  {
+   "file": "../sfx/tap.mp3",
+   "at": 9.1,
+   "gain": -11
+  },
+  {
+   "file": "../sfx/tap.mp3",
+   "at": 9.65,
+   "gain": -11
+  },
+  {
+   "file": "../sfx/whoosh.mp3",
+   "at": 10.2,
+   "gain": -15
+  },
+  {
+   "file": "../sfx/tap.mp3",
+   "at": 11.95,
+   "gain": -10
+  },
+  {
+   "file": "../sfx/tap.mp3",
+   "at": 15.5,
+   "gain": -8
+  },
+  {
+   "file": "../sfx/whoosh.mp3",
+   "at": 15.95,
+   "gain": -15
+  },
+  {
+   "file": "../sfx/drop.mp3",
+   "at": 16.22,
+   "gain": -7
+  },
+  {
+   "file": "../sfx/whoosh.mp3",
+   "at": 17.1,
+   "gain": -15
+  },
+  {
+   "file": "../sfx/notice.mp3",
+   "at": 18.0,
+   "gain": -17
+  },
+  {
+   "file": "../sfx/notice.mp3",
+   "at": 19.2,
+   "gain": -17
+  },
+  {
+   "file": "../sfx/notice.mp3",
+   "at": 20.05,
+   "gain": -17
+  },
+  {
+   "file": "../sfx/whoosh.mp3",
+   "at": 21.0,
+   "gain": -15
+  },
+  {
+   "file": "../sfx/success.mp3",
+   "at": 21.9,
+   "gain": -10
+  }
+ ]
+}

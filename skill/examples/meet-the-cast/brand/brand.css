@@ -1,0 +1,10 @@
+/* Meet the cast: the skill's own look, to show its characters. Nunito, license SIL OFL 1.1 (fonts/OFL.txt). */
+@font-face{font-family:'F';src:url('fonts/nunito-700.woff2');font-weight:700}
+@font-face{font-family:'F';src:url('fonts/nunito-600.woff2');font-weight:600}
+@font-face{font-family:'F';src:url('fonts/nunito-500.woff2');font-weight:500}
+:root{
+  --accent:#FF5436; --accent-night:#FF9C86;
+  --head:#2B1220; --ink:#2B1220; --muted:#7A5F66;
+  --line:#F0DCCB; --tile:#FFE4D3; --ok:#2F8F83;
+  --day:#FFF3E6; --dusk:#8A4A5C; --night:#2B1220;
+}

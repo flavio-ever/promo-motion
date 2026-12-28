@@ -7,7 +7,8 @@
     "playwright": "1.63.0"
   },
   "scripts": {
-    "test": "node tools/test.mjs"
+    "test": "node tools/test.mjs",
+    "format": "npx --yes prettier@3.10.3 --ignore-path ../.prettierignore --write \"motor/**/*.js\" \"tools/*.mjs\""
   },
   "license": "SEE LICENSE IN ../LICENSE.md"
 }

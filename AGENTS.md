@@ -12,9 +12,10 @@ their language; code and guides are in English, brand files are in the user's la
 | Another language | `references/voice.md` | `tools/language.mjs <project> es`, `tools/make.mjs <project> --language es` |
 | Change a video | its project folder; `studio/anim/animation.html` | `tools/sheet.mjs`, `tools/make.mjs` |
 | New brand | `references/product-truth.md` | `tools/brand.mjs <folder> "Name" [--app <code>]` |
+| People, children or animals in a scene | `references/people.md` | `tools/sheet.mjs motor/people.html people.jpg 0.9:15.9:1 4 480` |
 | Voice, music, effects | `references/voice.md` | `tools/voice/sound.py --plan` before spending |
 | Which AI model | `references/models.md` | look up the rankings again |
-| Change the motor | `references/motor.md` | `npm test`, then look at the sheet of `motor/parts.html` |
+| Change the motor | `references/motor.md` | `npm test`, then look at the sheets of `motor/parts.html` and `motor/people.html` |
 
 Rules that are easy to miss:
 - **This repository is neutral.** No real brand, product, customer, customer voice or personal path in any file. Brands live in the

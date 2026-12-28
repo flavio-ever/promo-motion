@@ -1,0 +1,47 @@
+{
+  "title": "One skeleton",
+  "status": "Done",
+  "theme": "Characters of the motor",
+  "pain": "People drawn from zero in every scene come out crooked",
+  "hook": "A skeleton walks in and waves",
+  "turn": "The clothes arrive when the music lifts",
+  "sources": [],
+  "scenes": [
+    "A skeleton walks in and waves",
+    "Muscles, body and clothes come down over it like a curtain",
+    "Six fixed faces, one after the other",
+    "Four roles: cook, engineer, office, garden",
+    "A box is picked up, carried upstairs and put down; a ball hits him",
+    "Three people cross an x-ray gate; the suitcase too",
+    "The whole cast and the animals"
+  ],
+  "publish": {
+    "TikTok": "One skeleton, and everyone else is inside it.",
+    "Shorts": "One skeleton, any character",
+    "Cover": "5.2 s: the jump with the new clothes"
+  },
+  "languages": {
+    "pt-br": {
+      "title": "Um esqueleto",
+      "status": "Pronto",
+      "theme": "Personagens do motor",
+      "pain": "Gente desenhada do zero em cada cena sai torta",
+      "hook": "Um esqueleto entra andando e acena",
+      "turn": "A roupa chega quando a música sobe",
+      "scenes": [
+        "Um esqueleto entra andando e acena",
+        "Músculo, corpo e roupa descem sobre ele como uma cortina",
+        "Seis caras fixas, uma atrás da outra",
+        "Quatro papéis: cozinha, obra, escritório, jardim",
+        "Uma caixa é pega, sobe a escada e é colocada no chão; uma bola acerta o rapaz",
+        "Três pessoas passam por um raio-x, com mala e tudo",
+        "A turma toda e os bichos"
+      ],
+      "publish": {
+        "TikTok": "Um esqueleto só, e todo mundo cabe nele.",
+        "Shorts": "Um esqueleto, qualquer personagem",
+        "Capa": "5,2 s: o pulo com a roupa nova"
+      }
+    }
+  }
+}

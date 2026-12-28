@@ -13,7 +13,7 @@ top model with high effort makes a visible difference; [which models to use](ref
 The skill knows no brand. Everything about a brand, channel or subject stays **outside it**, in a folder of the user:
 
 ```
-<folder>/brand/       brand.md (who it is, audience, pains, what is off limits), brand.css, brand.json, themes.md, fonts/, marks/, sprites/
+<folder>/brand/       brand.md (who it is, audience, pains, what is off limits), brand.css, brand.json, themes.md, cast.js, fonts/, marks/, sprites/
 <folder>/projects/    01-theme/, 02-theme/ …
 <folder>/finished/    the MP4s to post
 <folder>/campaign/    RIGHTS.md, with the licenses
@@ -26,8 +26,8 @@ The skill knows no brand. Everything about a brand, channel or subject stays **o
 - **No brand** (documentary, explainer): the same folder is the identity of the channel.
 - Don't know where the folder is? Look for `brand/brand.json` near the current one; if in doubt, ask.
 
-`examples/` has two complete folders, each video in English and Portuguese: `regar` (ad for a fictional brand) and
-`why-is-it-like-that` (mini documentary channel, with sources). See there how each file is filled in.
+`examples/` has three complete folders, each video in English and Portuguese: `regar` (ad for a fictional brand),
+`why-is-it-like-that` (mini documentary channel, with sources) and `meet-the-cast` (the characters, without voice). See there how each file is filled in.
 
 ## 2. Ask when the answer changes the video
 Look first in the folder, the code, the screenshots and the web. Ask only what is left, **three at most at a time**, with the
@@ -36,6 +36,8 @@ question tool when there is one, each with your recommendation and the reason.
   spending credits beyond what was agreed.
 - **Ask in the first video of a brand**, with your recommendation: the [visual style](references/styles.md), showing the gallery.
   After that the style is the brand's, in `brand.json`.
+- **Ask in the first video with people**: [who appears](references/people.md#choose-the-cast-with-the-user), showing a picture with two or three
+  people made for that audience, and your pick. After that the cast is the brand's, in `brand/cast.js`.
 - **Length:** [the script decides](references/script.md#5-how-long). Recommend a number of seconds with the reason. Ask only if there is a limit you
   do not know, such as a paid slot.
 - **Decide and say in one line:** music, colors within the brand, order of scenes, rhythm.
@@ -51,7 +53,8 @@ instead, with [evidence](references/marketing.md) when it exists. If the user in
 
 ## 4. Format, theme and script
 Choose the [format](references/formats.md) and go [from theme to script](references/script.md). [Direction](references/direction.md)
-says how the story appears on screen; the [advertising guide](references/marketing.md) has what works, with sources. Asked for what
+says how the story appears on screen; a scene with a person, a child or an animal uses the [ready-made characters](references/people.md), never
+one drawn from zero; the [advertising guide](references/marketing.md) has what works, with sources. Asked for what
 is trending, or showed a video to follow? See [trends and references](references/trends.md): copy the structure, never the image, sound or text.
 - **Asked for ideas:** three themes, ranked, with one recommendation.
 - **Asked only for the script:** deliver the voice and image table, with the expected length, and stop.

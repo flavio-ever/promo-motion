@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- The cast of a brand with its names, to choose with the user: node tools/cast.mjs <brand folder> cast.jpg [--style paper] -->
+<html lang="en"><head><meta charset="utf-8"><title>Cast</title><link rel="stylesheet" href="motor.css"><link rel="stylesheet" href="../examples/meet-the-cast/brand/brand.css">
+<style>.nm{position:absolute;width:340px;margin-left:-170px;text-align:center;font-size:40px;font-weight:700;color:var(--head)}</style></head><body><div id="stage"><div id="bg"></div></div>
+<script src="motor.js"></script><script src="people.js"></script>
+<script>
+const q=new URLSearchParams(location.search);if(q.get('style'))document.write(`<link rel="stylesheet" href="../styles/${encodeURIComponent(q.get('style'))}/style.css">`);
+document.write(`<script src="${encodeURI(q.get('cast')||'../examples/meet-the-cast/brand/cast.js')}"><\/script>`);
+</script>
+<script>
+// up to 9 people, three to a row; animals of the cast have `kind`
+const L=Object.entries(CAST).slice(0,9),rows=Math.ceil(L.length/3),s=[1.15,.98,.66][rows-1],step=[0,880,620][rows-1],y0=[1280,850,580][rows-1];
+const all=L.map(([name,c],i)=>{const row=Math.floor(i/3),n=Math.min(3,L.length-row*3),x=540+(i%3-(n-1)/2)*340,y=y0+row*step;M.el('nm',null,name[0].toUpperCase()+name.slice(1),`left:${x}px;top:${y+34}px`);
+  return c.kind?M.animal(document.getElementById('stage'),c,[{t:0}],{x,y,s}):M.person(document.getElementById('stage'),c,[{t:0,face:'smile',turn:[12,0,-12][i%3]}],{x,y,s});});
+M.run({total:1,seek(){all.forEach(p=>p.draw(.9));}});
+</script></body></html>

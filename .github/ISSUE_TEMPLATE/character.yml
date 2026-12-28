@@ -1,0 +1,21 @@
+name: Character
+description: A new hair, outfit, face, movement, thing to hold or animal. English or Portuguese.
+labels: [character]
+body:
+  - type: dropdown
+    id: kind
+    attributes: { label: What is it, options: [Hair or hat, Clothes, Face, Movement or gesture, Thing to hold, Animal, Body, Something looks odd] }
+    validations: { required: true }
+  - type: textarea
+    id: look
+    attributes: { label: How it looks or moves, description: "From the front and from the side. For a movement, what each hand does and how long it takes." }
+    validations: { required: true }
+  - type: textarea
+    id: scene
+    attributes: { label: A scene that needs it }
+  - type: textarea
+    id: image
+    attributes: { label: Image, description: "Your own drawing, or a picture from the catalog. No characters from films, games or brands." }
+  - type: checkboxes
+    id: help
+    attributes: { label: Taking part, options: [{ label: I can build it }] }

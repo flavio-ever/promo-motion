@@ -1,0 +1,7 @@
+{
+  "name": "Meet the cast",
+  "site": "example.com",
+  "language": "en",
+  "style": "clean",
+  "voice": { "name": "", "id": "", "model": "" }
+}

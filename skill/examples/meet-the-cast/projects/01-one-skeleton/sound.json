@@ -1,0 +1,4 @@
+{
+  "music": { "track": { "synth": { "bpm": 112, "seconds": 25, "lift": 4.7, "key": "G" } } },
+  "sfx": { "whoosh": { "synth": "whoosh" }, "pop": { "synth": "pop" }, "tap": { "synth": "tap" }, "drop": { "synth": "drop" }, "success": { "synth": "success" }, "notice": { "synth": "notice" } }
+}

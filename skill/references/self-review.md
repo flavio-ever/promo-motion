@@ -2,7 +2,8 @@
 
 0. **Look for what is strange:** `node tools/look.mjs <project>` measures the whole video and lists suspects: stretches where
    nothing moves, a flat patch of color that may be an unreadable object, an empty screen under the voice, half-covered text,
-   letters too small. Then open `studio/out/look.jpg` (one frame per second, **caption hidden**) and `suspects.jpg`, and
+   letters too small and, in scenes with [people](people.md), hands that do not reach, bodies out of the frame and people on top
+   of each other. Then open `studio/out/look.jpg` (one frame per second, **caption hidden**) and `suspects.jpg`, and
    answer for each frame, in writing: *what is the main object, in two words? what just happened?* If you hesitate or need
    the caption, the viewer is lost: change the scene. The tool only suspects; a phone screen is also a flat patch.
 1. **Contact sheet:** `node tools/sheet.mjs <animation.html> <out.jpg> <times> [cols] [cellWidth]`. Times are exact

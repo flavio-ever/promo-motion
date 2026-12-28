@@ -13,6 +13,26 @@ The easiest way to help. A style is a folder in `skill/styles/` that changes the
 
 No code? [Describe the look](https://github.com/flavio-ever/promo-motion/issues/new?template=style.yml) in words and someone may build it. The brand's main color always stays, fonts must allow redistribution, and a style never copies a named artist, studio or film.
 
+## Send a hair, an outfit, a movement, a thing or an animal
+Most of it is data: a few lines, and it already gets bones, contact and every style.
+
+1. `cd skill && npm install && npx playwright install chromium`
+2. Find the file and copy the closest entry:
+
+| You want | File in `skill/motor/people/` |
+| --- | --- |
+| Hair, hat, clothes, face, skin, body, thing to hold | `looks.js` (data; the first lines of each group explain the numbers) |
+| Gesture, movement, way of walking | `moves.js` (data at the top) |
+| Animal | `animals.js` |
+| How something is drawn | `face.js`, `hair.js`, `clothes.js`, `inside.js` |
+| Bones, limits, floor and contact | `body.js` |
+
+3. It shows up in the catalog by itself: `node tools/sheet.mjs motor/people.html people.jpg 0.9:14.9:1 4 480`. **Look at it from the front, from the side and moving.**
+4. `node tools/people.test.mjs` takes a second and tells if a bone stretched, a foot slid or a hand went through the body.
+5. Open a pull request with the image.
+
+No code? [Describe it](https://github.com/flavio-ever/promo-motion/issues/new?template=character.yml). The [guide](skill/references/people.md#add-what-is-missing) has an example of each kind. Bodies wear at least plain underwear, children are always dressed, and no character copies a film, a game or a brand.
+
 ## Report a problem
 [Open a bug](https://github.com/flavio-ever/promo-motion/issues/new?template=bug.yml) with:
 - the command and the message;
@@ -26,7 +46,7 @@ Never paste an API key, a confidential script or customer data. Found a security
 
 ## Send a change
 1. Fork and create a branch. One change per pull request.
-2. `npm test`, in `skill/`, takes under a minute.
+2. In `skill/`, `npm run format` tidies the code and `npm test` checks everything in about a minute. GitHub runs the same test on your pull request and attaches the pictures.
 3. Changed an image? Run `node tools/look.mjs <project>`, **look at the sheets** and add a before and after.
 4. Say what changed and why.
 

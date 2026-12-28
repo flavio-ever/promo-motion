@@ -36,3 +36,6 @@ A folder in `styles/`, named in lowercase:
 - Inspired by a technique (cut paper, clay, two-ink print), never by a named artist, studio or film.
 
 Check with `node tools/styles.mjs gallery.jpg`, look at it, and [send it](../../CONTRIBUTING.md#send-a-style): it helps everyone.
+
+**People** take the style by themselves: `node tools/cast.mjs <brand folder> cast.jpg --style pixel`. In `pixel`, keep them large (`s` 1.4 or more), or the face
+turns into squares. A new style with `.art>*` rules must leave `.person` solid (see `notebook`).

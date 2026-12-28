@@ -40,6 +40,7 @@ in notifications is `<html data-app="...">`. A [style](styles.md) comes after `b
 | `cash(parent, values)` | banknotes in a pile; `place(i, slot, {x,y,r,o})` moves each one |
 | `photo`, `figure`, `timeline` | documentary, explainer and data: picture with credit, number with source, dates |
 | `drop`, `rise`, `confetti`, `sprite` | entrances, celebration, mascot |
+| `person`, `animal`, `world`, `prop`, `toss`, `meet` | people, children and animals with a skeleton, contact and weight: [guide](people.md). Load `people.js` after `motor.js`, only when needed |
 
 Classes: `.card`, `.btn`, `.push`, `.tap`. Start from `base` (neutral) or `example` (complete story).
 

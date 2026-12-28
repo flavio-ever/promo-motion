@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- What the characters of the motor do, in 25 seconds: layers, faces, roles, a world with weight, an x-ray and the whole cast. No voice. -->
+<html lang="en" data-app="Meet the cast"><head><meta charset="utf-8"><title>One skeleton</title>
+<link rel="stylesheet" href="../../../../../../motor/motor.css"><link rel="stylesheet" href="../../../../brand/brand.css">
+<style>
+#stage:after,#stage:before{display:none}.sc{position:absolute;inset:0;overflow:hidden;transform-origin:540px 860px}
+#lb{position:absolute;left:50px;right:50px;top:215px;text-align:center;font-size:104px;font-weight:700;letter-spacing:-3px;line-height:1.05;color:var(--head)}
+#lb small{display:block;font-size:52px;font-weight:600;letter-spacing:0;color:var(--muted);margin-top:14px}
+#gate{position:absolute;left:290px;top:560px;width:500px;height:960px;border-radius:44px;background:#FF5436}#gate:before{content:'';position:absolute;inset:34px 34px 40px;border-radius:26px;background:#0B2236}
+#gate i{position:absolute;left:50%;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:9px;background:#FFF3E6}
+</style></head><body><div id="stage"></div>
+<script src="../../../../../../motor/motor.js"></script><script src="../../../../../../motor/people.js"></script><script src="../../../../brand/cast.js"></script><script>M.load('cues')</script>
+<script>
+const {inv,lerp,smooth,spring,el,show,person,animal,world}=M,TOTAL=25,FLOOR=1500;
+const X=M.pick({en:{bones:'Bones',muscle:'Muscles',body:'Body',clothes:'Clothes',faces:'A face for each moment',roles:'Any role',world:'Real floor.<br>Real weight.',look:'Look inside',end:'One base.<br>Any character.',sub:'people, children and animals'},
+ pt:{bones:'Ossos',muscle:'Músculos',body:'Corpo',clothes:'Roupa',faces:'Uma cara para cada hora',roles:'Qualquer papel',world:'Chão de verdade.<br>Peso de verdade.',look:'Por dentro',end:'Uma base.<br>Qualquer personagem.',sub:'gente, criança e bicho'}});
+const T={muscle:2.2,body:3.5,clothes:4.7,faces:6,roles:8,world:10.4,look:17.3,end:21.2};
+M.stage.style.background='#FFF3E6';const ground=el('',null,null,`position:absolute;left:0;right:0;top:${FLOOR-26}px;bottom:0;background:#FFD9C4`);
+const scene=()=>el('sc'),S1=scene(),S2=scene(),S3=scene(),S4=scene();
+
+/* 1 · one skeleton, everything on top of it */
+const F=['happy','amazed','wink','furious','cry','love'],R=[{hat:'chef',apron:true,top:'tee',colors:{top:'#FFFFFF'}},{hat:'helmet',apron:false,top:'polo',shoes:'boots',colors:{top:'#FF5436',hat:'#F2B63C'}},{hat:null,top:'blazer',bottom:'skirt',shoes:'flats',tie:true,colors:{top:'#38406B',bottom:'#38406B',shoes:'#2A2A38'}},{hat:'straw',tie:false,top:'dress',colors:{top:'#2F8F83',hat:'#E9C46A',band:'#FF5436'}}];
+const nia=person(S1,CAST.nia,[{t:0,x:185,layer:'bones'},{t:0,walk:540,then:0},{t:1.75,do:'wave',for:.9},{t:T.muscle,layer:'muscle',d:.75},{t:2.9,arms:'hip'},{t:T.body,layer:'body',d:.7},{t:T.body+.2,arms:'open'},{t:T.clothes,layer:'clothes',d:.8},{t:T.clothes+.3,arms:'cheer',face:'happy',jump:70},{t:T.clothes+1.1,arms:'rest'},
+  ...F.map((f,i)=>({t:T.faces+i*.33,face:f,headTurn:[0,12,-10,0,8,0][i],tilt:[0,6,-7,0,8,-6][i],d:.2})),{t:T.roles,face:'smile',headTurn:0,tilt:0},...R.map((w,i)=>({t:T.roles+i*.55,wear:w,d:.32})),{t:T.roles,a:'hip'},{t:T.roles+.55,arms:'crossed'},{t:T.roles+1.1,a:'rest',b:'wave'},{t:T.roles+1.65,arms:'rest',b:'head',turn:14}],{x:540,y:FLOOR,s:1.34});
+
+/* 2 · a place with floor, steps and gravity */
+const W=world(S2,{floor:FLOOR,solids:[{x:610,y:FLOOR-82,w:130},{x:740,y:FLOOR-164,w:900}],art:{solid:'#E98A6C'}}),w0=T.world;
+const box=W.prop('box',{x:262,s:.7}),ball=W.prop('ball',{x:-150,s:.72,color:'#2F8F83'});
+const theo=W.person(CAST.theo,[{t:0,x:-120},{t:w0+.1,hurry:128,then:55},{t:w0+1.55,grab:box},{t:w0+2.35,walk:850,then:60},{t:w0+5.1,put:box,on:{x:955}},{t:w0+5.3,turn:0,arms:'hip',face:'proud',d:.35}],{s:.74});
+const bia=W.person(CAST.bia,[{t:0,x:-160},{t:w0,grab:ball,hand:'b'},{t:w0+3.1,run:330,then:60},{t:w0+5.55,throw:ball,v:[1750,-900],at:theo},{t:w0+5.95,face:'scared',arms:'mouth',d:.25}],{s:.98});
+const cat=W.animal({kind:'cat',pattern:'stripes',tip:1,socks:1,colors:{coat:'#8E7F95'}},[{t:0,x:1330},{t:w0+4.5,walk:1125},{t:w0+5.65,jump:70,to:975,y:FLOOR-164-116*.7},{t:w0+6.3,turn:-50,sit:1,face:'happy',d:.35}],{s:.78,x:1330});
+
+/* 3 · through the gate */
+el('',S3,'<i></i>').id='gate';const see={x:324,y:594,w:432,h:886,r:22,border:0,fill:'none'},w1=T.look,G=[];
+const pass=(look,t,go,keys=[],s=1)=>{const p=person(S3,look,[{t:0,x:-190},...keys,{t,...go}],{y:FLOOR-6,s});p.lens(()=>see,'xray');G.push(p);return p;};
+const bag=M.prop(S3,'suitcase',{x:-300,y:FLOOR,s:1});
+pass({...CAST.june,bottom:'pants'},w1-.5,{walk:1300});pass(CAST.otto,w1+.75,{walk:1300},[{t:0,grab:bag,hand:'b'}]);pass(CAST.bia,w1+2.3,{run:1300},[],1.15);
+
+/* 4 · everyone */
+const w2=T.end,C=(look,x,keys,s=.68)=>person(S4,look,[{t:0,x},...keys],{y:FLOOR-40,s});
+const all=[C(CAST.ravi,150,[{t:w2+.9,do:'celebrate',for:2.4}]),C(CAST.june,340,[{t:w2+.6,do:'clap',for:2.8}]),C(CAST.nia,540,[{t:w2+.3,arms:'cheer',face:'laugh'},{t:w2+.7,jump:90},{t:w2+1.7,jump:60}]),C(CAST.theo,740,[{t:w2+.5,b:'thumb',a:'hip',face:'wink'}]),C(CAST.otto,925,[{t:w2+.5,do:'dance',for:2.7}])];
+const front=[person(S4,CAST.bia,[{t:0,x:640},{t:w2+.4,jump:110,arms:'cheer',face:'laugh'},{t:w2+1.5,jump:110}],{y:FLOOR+70,s:.8}),animal(S4,{kind:'dog',collar:'#FF5436'},[{t:0,x:250,turn:60,wag:1,face:'happy'},{t:w2+.9,do:'bark',for:1.2}],{x:250,y:FLOOR+80,s:.95}),animal(S4,{kind:'cat',pattern:'stripes',tip:1,socks:1,colors:{coat:'#8E7F95'}},[{t:0,x:850,turn:-40,sit:1}],{x:850,y:FLOOR+80,s:.95}),animal(S4,{kind:'bird'},[{t:0,x:1250,y:700,wag:0},{t:w2+.3,fly:[430,FLOOR+90],for:1.5}],{x:1250,y:FLOOR+90,s:1})];
+const bits=M.confetti(60,['#FF5436','#F2B63C','#2F8F83','#5B6BD6']);
+
+const lab=el('');lab.id='lb';const L=[[0,X.bones],[T.muscle,X.muscle],[T.body,X.body],[T.clothes,X.clothes],[T.faces,X.faces],[T.roles,X.roles],[T.world,X.world],[T.look,X.look],[T.end,X.end+`<small>${X.sub}</small>`]];let cur='';
+const slide=(d,t,a,b)=>{const x=(1-smooth(inv(t,a-.22,a+.28)))*1080-smooth(inv(t,b-.22,b+.28))*1080,on=Math.abs(x)<1079;show(d,on?1:0);return [on,x];};
+const show_=(t,k,d,a,b,f,z=1,cy=860)=>{const [on,x]=slide(d,t,a,b);if(!on)return;d.style.transform=`translate(${x}px,${(1-z)*(cy-860)*-1}px) scale(${z})`;f();};
+function seek(t){
+  const z=1+.92*smooth(inv(t,T.faces-.35,T.faces+.05))*(1-smooth(inv(t,T.roles-.3,T.roles+.1)));
+  {const [on,x]=slide(S1,t,-1,T.world);if(on){S1.style.transformOrigin='540px 620px';S1.style.transform=`translate(${x}px,${(z-1)*420}px) scale(${z})`;nia.draw(t);}}
+  {const [on,x]=slide(S2,t,T.world,T.look);if(on){S2.style.transform=`translateX(${x}px)`;W.draw(t);}}
+  {const [on,x]=slide(S3,t,T.look,T.end);if(on){S3.style.transform=`translateX(${x}px)`;bag.draw(t);G.forEach(p=>p.draw(t));}}
+  {const [on,x]=slide(S4,t,T.end,99);if(on){S4.style.transform=`translateX(${x}px)`;[...all,...front].forEach(p=>p.draw(t));}}
+  bits(t,T.end+.7,TOTAL);
+  let i=0;L.forEach(([a],k)=>{if(t>=a)i=k;});if(cur!==i){lab.innerHTML=L[i][1];cur=i;}const p=spring(inv(t,L[i][0],L[i][0]+.45));lab.style.transform=`scale(${lerp(.8,1,i?p:1)})`;show(lab,i?inv(t,L[i][0],L[i][0]+.1):1);
+}
+M.run({total:TOTAL,seek});
+</script></body></html>

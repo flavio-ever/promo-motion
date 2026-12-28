@@ -7,14 +7,14 @@ A skill for Claude Code, Codex and other agents. Ads, explainers, tutorials, dat
 
 ## See it
 
-| Ad with two characters | Mini documentary |
-| :---: | :---: |
-| <img src="docs/img/regar.gif" width="270" alt="A plant texts its owner saying it is thirsty"> | <img src="docs/img/phone-booth.gif" width="270" alt="An egg turns into a Brazilian phone booth"> |
-| **Your plant just texted you**<br>a fictional app, 19 s | **Why did Brazil's phone booths look like eggs?**<br>facts with sources, 29 s |
-| Watch with sound: [English](https://flavio-ever.github.io/promo-motion/skill/examples/regar/projects/01-thirsty-plant/studio/anim/animation.html) · [Portuguese](https://flavio-ever.github.io/promo-motion/skill/examples/regar/projects/01-thirsty-plant/studio/anim/animation.html?lang=pt-br) | Watch with sound: [English](https://flavio-ever.github.io/promo-motion/skill/examples/why-is-it-like-that/projects/01-egg-phone-booth/studio/anim/animation.html) · [Portuguese](https://flavio-ever.github.io/promo-motion/skill/examples/why-is-it-like-that/projects/01-egg-phone-booth/studio/anim/animation.html?lang=pt-br) |
-| MP4: [English](https://github.com/flavio-ever/promo-motion/releases/latest/download/regar-en.mp4) · [Portuguese](https://github.com/flavio-ever/promo-motion/releases/latest/download/regar-pt.mp4) | MP4: [English](https://github.com/flavio-ever/promo-motion/releases/latest/download/phone-booth-en.mp4) · [Portuguese](https://github.com/flavio-ever/promo-motion/releases/latest/download/phone-booth-pt.mp4) |
+| Ad with two characters | Mini documentary | Characters, no voice |
+| :---: | :---: | :---: |
+| <img src="docs/img/regar.gif" width="240" alt="A plant texts its owner saying it is thirsty"> | <img src="docs/img/phone-booth.gif" width="240" alt="An egg turns into a Brazilian phone booth"> | <img src="docs/img/cast.gif" width="240" alt="A woman walks and changes from clothes to muscles, bones and x-ray"> |
+| **Your plant just texted you**<br>a fictional app, 19 s | **Why did Brazil's phone booths look like eggs?**<br>facts with sources, 29 s | **One skeleton, any character**<br>people and animals, 25 s |
+| Watch with sound: [English](https://flavio-ever.github.io/promo-motion/skill/examples/regar/projects/01-thirsty-plant/studio/anim/animation.html) · [Portuguese](https://flavio-ever.github.io/promo-motion/skill/examples/regar/projects/01-thirsty-plant/studio/anim/animation.html?lang=pt-br) | Watch with sound: [English](https://flavio-ever.github.io/promo-motion/skill/examples/why-is-it-like-that/projects/01-egg-phone-booth/studio/anim/animation.html) · [Portuguese](https://flavio-ever.github.io/promo-motion/skill/examples/why-is-it-like-that/projects/01-egg-phone-booth/studio/anim/animation.html?lang=pt-br) | Watch with sound: [English](https://flavio-ever.github.io/promo-motion/skill/examples/meet-the-cast/projects/01-one-skeleton/studio/anim/animation.html) · [Portuguese](https://flavio-ever.github.io/promo-motion/skill/examples/meet-the-cast/projects/01-one-skeleton/studio/anim/animation.html?lang=pt-br) |
+| MP4: [English](https://github.com/flavio-ever/promo-motion/releases/latest/download/regar-en.mp4) · [Portuguese](https://github.com/flavio-ever/promo-motion/releases/latest/download/regar-pt.mp4) | MP4: [English](https://github.com/flavio-ever/promo-motion/releases/latest/download/phone-booth-en.mp4) · [Portuguese](https://github.com/flavio-ever/promo-motion/releases/latest/download/phone-booth-pt.mp4) | MP4: [English](https://github.com/flavio-ever/promo-motion/releases/latest/download/meet-the-cast-en.mp4) · [Portuguese](https://github.com/flavio-ever/promo-motion/releases/latest/download/meet-the-cast-pt.mp4) |
 
-An AI made both with this skill. Drawing, animation, music and effects come from code, for free. The voice is from ElevenLabs, which is paid and **optional**: you can use your own recording, or only captions.
+An AI made all three with this skill. Drawing, animation, music and effects come from code, for free. The voice in the first two is from ElevenLabs, which is paid and **optional**: you can use your own recording, or only captions.
 
 ## Install
 
@@ -45,6 +45,7 @@ In Claude Code, start with `/promo-motion`. In Codex, mention the skill by name.
 | Ideas | `/promo-motion three video themes for ~/videos/sunny` |
 | Only the script | `/promo-motion script about bread that sells out early, don't produce it` |
 | The finished video | `/promo-motion make the video about the bread that sells out early` |
+| A scene with people | `/promo-motion in video 1, the baker hands the bag to a child, and the dog wants the bread` |
 | Another look | `/promo-motion show me the styles and redo video 1 in cut paper` |
 | Another language | `/promo-motion make the Spanish version of video 1` |
 | What is trending | `/promo-motion what is working in bakery ads on TikTok?` |
@@ -59,6 +60,36 @@ The same scene in eight styles. Top: clean, clay, editorial, night documentary. 
 
 **Missing one? [Send your style](CONTRIBUTING.md#send-a-style).** It is a folder with a CSS file and a short description.
 
+## People and animals
+
+![The layers of a body, the faces, the hair and the animals](docs/img/people.jpg)
+
+Every character stands on the same skeleton, so the AI writes what the person does, not where each elbow goes:
+
+```js
+const room = M.world(stage, { floor: 1500 });
+const box = room.prop('box', { x: 760 });
+room.person({ body: 'woman', skin: 6, hair: 'curls', top: 'shirt' }, [
+  { t: 0, x: 150, face: 'smile' },
+  { t: 0.3, walk: 590, then: 60 },
+  { t: 3, grab: box, face: 'happy' },
+]);
+```
+
+- **You choose** man, woman, teen or child, build, skin tone, hair, clothes, hat and what is in the hands. The AI can add a new hairstyle, outfit or object without touching the skeleton.
+- **It shows you the cast first.** In the first video with people, the AI proposes two or three who look like your audience, in a picture, and recommends one. The chosen ones stay in your brand folder, so the same person comes back in the next video.
+- **Ready-made moves:** walk, run, jump, crouch, sit, climb, push, lift, throw, trip, fall, dance and more.
+- **Contact.** An arm goes around the body instead of through it, feet do not slide, hands reach what they hold. Floor, ceiling, walls and steps stop the character.
+- **Layers:** clothes, body, muscles, bones and x-ray, with a window that shows only one part.
+- **Fixed faces that switch**, which read better on a phone than a face that never stops moving.
+- **Animals:** dog, puppy, cat, rabbit, horse, cow and bird.
+
+**The same people in the eight styles.** The style changes the drawing, the cast stays yours:
+
+![Nia, Otto and Bia in eight styles: clean, clay, editorial, night, notebook, paper cut, pixel and print](docs/img/cast-styles.jpg)
+
+It is flat drawing with simplified physics: good for telling a story, not for teaching medicine. [How the AI uses them](skill/references/people.md).
+
 ## What it does for you
 
 - **Asks** only what changes the video, three things at most, each with a recommendation.
@@ -66,7 +97,7 @@ The same scene in eight styles. Top: clean, clay, editorial, night documentary. 
 - **Disagrees** once when a request makes the video worse, says why, and respects your decision.
 - **Cites sources** for numbers and research. The [advertising guide](skill/references/marketing.md) says where each rule comes from and how much to trust it.
 - **Studies references.** It measures cuts, rhythm and speech of a video you send. It takes the structure, not the image or the sound, and does not download from social networks.
-- **Looks at the frames.** A tool points at still moments, empty screens and covered text; the AI opens the images and must say what each thing is.
+- **Looks at the frames.** One tool points at still moments, empty screens, covered text and characters in a bad position. Another photographs any second you want and puts the photos side by side: `node tools/sheet.mjs <animation.html> sheet.jpg 0:12:0.5`. The AI opens the images and must say what each thing is.
 - **Suggests AI models** for script, scene and generated footage, with [dated rankings and terms](skill/references/models.md).
 
 ## The review player
@@ -106,11 +137,11 @@ flowchart TB
   M[(Your brand folder<br>colors, audience, limits)] --> A
   A --> R[Script] --> E[ElevenLabs<br>or your recording] --> W[Whisper<br>time of each word]
   A --> C[Scene<br>HTML, SVG, JavaScript]
-  K[Motor<br>phone, chat, camera, captions] --> C
+  K[Motor<br>phone, chat, people, captions] --> C
   Y[Styles] --> C
   W --> C
   A --> Z[Synthesizer<br>music and effects]
-  C --> V[Checkers<br>cut text, empty screen] --> H[Chromium<br>photographs each frame] --> F[ffmpeg]
+  C --> V[Checkers<br>cut text, empty screen,<br>photos of the frames] --> H[Chromium<br>photographs each frame] --> F[ffmpeg]
   E --> F
   Z --> F
   F --> O([MP4])
@@ -134,11 +165,13 @@ flowchart TB
 | Part | Where | What it does |
 | --- | --- | --- |
 | **Motor** | [`motor/motor.js`](skill/motor/motor.js) | Phone, chat, notification, camera, money, timeline and captions, all as a function of time |
+| **Characters** | [`motor/people/`](skill/motor/people) | Skeleton, contact, moves, clothes, faces, props and animals |
 | **Review player** | [`motor/player.js`](skill/motor/player.js) | Scene, script, sound and notes on one screen |
 | **Synthesizer** | [`tools/synth.mjs`](skill/tools/synth.mjs) | Music and effects by calculation, no recordings |
 | **Styles** | [`styles/`](skill/styles) | Eight looks for the same scene |
 | **Render and mix** | [`tools/`](skill/tools) `render`, `mix`, `make` | Drive Chromium and ffmpeg, and lower the music under the voice |
 | **Checkers** | `check`, `look`, `length` | Find cut text, empty screens and scripts that are too long |
+| **Frame photos** | [`tools/sheet.mjs`](skill/tools/sheet.mjs) | One picture with the exact seconds you ask for, so the AI sees the video before you do |
 | **Word alignment** | [`tools/voice/align.py`](skill/tools/voice/align.py) | Compares what Whisper heard with your script, so the caption has your exact words |
 | **Guides** | [`SKILL.md`](skill/SKILL.md), [`references/`](skill/references) | What the AI reads to write, direct, ask and review |
 
@@ -189,11 +222,12 @@ Between the last two come the voice and the scene: [the motor, step by step](ski
 ## Limits
 
 - Vertical only, 1080x1920.
+- Characters are flat 2D drawings. They turn and move with depth, but there is no 3D camera around them.
 - The AI does not hear the audio. It measures loudness and time; you approve the sound.
 
 ## Contribute
 
-A style, a part, a format, a fix: the [guide](CONTRIBUTING.md) shows how. [Send a style](https://github.com/flavio-ever/promo-motion/issues/new?template=style.yml) · [Report a bug](https://github.com/flavio-ever/promo-motion/issues/new?template=bug.yml) · [Suggest an idea](https://github.com/flavio-ever/promo-motion/issues/new?template=idea.yml)
+A style, a hair, a movement, an animal, a fix: the [guide](CONTRIBUTING.md) shows how. [Send a style](https://github.com/flavio-ever/promo-motion/issues/new?template=style.yml) · [Ask for a character](https://github.com/flavio-ever/promo-motion/issues/new?template=character.yml) · [Report a bug](https://github.com/flavio-ever/promo-motion/issues/new?template=bug.yml) · [Suggest an idea](https://github.com/flavio-ever/promo-motion/issues/new?template=idea.yml)
 
 ## License
 
