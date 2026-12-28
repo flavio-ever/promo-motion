@@ -1,0 +1,12 @@
+{
+  "name": "Reef",
+  "use": "Health, wellbeing, beauty, community, people talking",
+  "avoid": "Food, real photos, brands with many colors",
+  "font": "the brand's",
+  "author": "flavio-ever",
+  "pt": {
+    "name": "Recife",
+    "use": "Saúde, bem-estar, beleza, comunidade, gente conversando",
+    "avoid": "Comida, foto real, marca com muitas cores"
+  }
+}

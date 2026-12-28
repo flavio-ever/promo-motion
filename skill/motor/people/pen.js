@@ -59,6 +59,30 @@
   const open = (P, from) => curve(P, false, from),
     line = (P) => 'M' + P.map(pt).join('L'),
     poly = (P) => line(P) + 'Z';
+  // the skin around several balls, pulled tight: [x, y, radius, radius down]
+  function hull(balls) {
+    const Q = [];
+    for (const [x, y, a, b = a] of balls)
+      for (let i = 0; i < 40; i++) Q.push([x + cos((i / 20) * PI) * a, y + sin((i / 20) * PI) * b]);
+    Q.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const half = (L) => {
+      const H = [];
+      for (const p of L) {
+        for (;;) {
+          const n = H.length;
+          if (
+            n < 2 ||
+            (H[n - 1][0] - H[n - 2][0]) * (p[1] - H[n - 2][1]) - (H[n - 1][1] - H[n - 2][1]) * (p[0] - H[n - 2][0]) > 0
+          )
+            break;
+          H.pop();
+        }
+        H.push(p);
+      }
+      return H.slice(0, -1);
+    };
+    return [...half(Q), ...half(Q.reverse())];
+  }
   const NS = 'http://www.w3.org/2000/svg',
     mk = (n, p, at = {}) => {
       const e = document.createElementNS(NS, n);
@@ -127,5 +151,5 @@
   D.live = []; // everyone on the stage, for the reviewer
   let last = 0;
   D.parts = { next: () => ++last }; // what the drawing files share
-  M.draw2d = { f1, pt, mix2, tone, shade, light, circle, oval, rod, cuff, curve, open, line, poly, mk, sheet, brush };
+  M.draw2d = { f1, pt, mix2, tone, shade, light, circle, oval, rod, cuff, curve, open, line, poly, hull, mk, sheet, brush };
 })();

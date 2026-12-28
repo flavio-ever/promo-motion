@@ -2,7 +2,7 @@
 // body, tops, bottoms, hats, faces, hands, gaits, moves and props.
 M.people=(()=>{
 // Eight tones from light to deep; a look may also bring its own '#rrggbb'.
-const skin=['#FBE0CF','#F6CDB0','#EBB48F','#D99B72','#BE7F55','#9C6240','#7A4A30','#573423'];
+const skin=['#FBE0CF','#F6CDB0','#EBB48F','#D99B72','#BE7F55','#9C6240','#84502F','#673F2C'];
 const hairColor={
   black:'#1E1A20',
   dark:'#3A2620',
@@ -15,32 +15,40 @@ const hairColor={
 // Lengths in units; an adult man is about 760 tall. R head, sh shoulder, wd/hd depth of waist and hip, ar/lr radius of the limbs.
 const body={
   man:{R:57,jaw:.66,neck:22,nr:22,sh:80,chest:44,waist:58,wd:42,hip:55,hd:44,torso:214,arm:[122,106],ar:[25,20,15.5],leg:[188,180],lr:[34,25,19],bust:0,eye:1},
-  woman:{R:56,jaw:.54,neck:24,nr:16.5,sh:63,chest:38,waist:44,wd:34,hip:58,hd:45,torso:198,arm:[112,98],ar:[19.5,16,12.5],leg:[184,174],lr:[33,22,16],bust:13,eye:1.08},
+  woman:{R:56,jaw:.54,neck:24,nr:20,sh:63,chest:38,waist:44,wd:34,hip:58,hd:45,torso:198,arm:[112,98],ar:[19.5,16,12.5],leg:[184,174],lr:[33,22,16],bust:13,eye:1.08},
   teen:{R:57,jaw:.6,neck:19,nr:17,sh:62,chest:36,waist:46,wd:35,hip:48,hd:39,torso:176,arm:[100,88],ar:[19.5,16,13],leg:[152,146],lr:[28,21,16.5],bust:0,eye:1.08,young:true},
   child:{R:59,jaw:.68,neck:9,nr:15,sh:45,chest:32,waist:39,wd:32,hip:39,hd:34,torso:128,arm:[70,60],ar:[17.5,14.5,12],leg:[90,86],lr:[24,19,15.5],bust:0,eye:1.2,young:true}};
 // Hair. line: where it starts, as height on the head (90 is the top) by distance from the middle of the face (0 front, 90 ear, 180
 // back). th: thickness. strands: [side angle, height, length, width at the root, at the tip]; they hang, swing and rest on the body.
+// top, front: more volume there. part: the side it is combed to. fringe: cut straight on the forehead. tufts: messy points. blob, n: size and
+// number of the curls. halo: curls behind the head too. full: thick down to its end. curtain: the angle where it is parted, falling to
+// both sides. sweep: how low it falls from there. tuck: it goes behind the ears. Loose hair takes its outline from loose.js: shape
+// says which, end is how low it goes (in units of the radius of the head), flick how far its end turns out, soften how round its
+// corners are, tip how much its end is an arc. locs, braid, tie, ball, cloth: what the hair is. keep: how stiff. spread: how much the
+// strands open. wave: how much they wave. Less is better: get the outline right first.
 const S=(...a)=>a,both=(...L)=>L.flatMap(([q,...r])=>[[q,...r],[-q,...r]]);
-const crop=[[0,37],[34,41],[54,34],[66,6],[80,-12],[92,8],[104,4],[120,-28],[180,-40]],pulled=[[0,43],[40,38],[62,20],[78,-2],[92,6],[108,-14],[140,-34],[180,-38]],open=[[0,54],[14,46],[36,28],[56,4],[70,-26],[90,-50],[180,-62]],fringe=[[0,15],[48,13],[62,-6],[74,-34],[180,-54]];
+const crop=[[0,37],[34,41],[54,34],[66,6],[80,-12],[92,8],[104,4],[120,-28],[180,-40]],pulled=[[0,43],[40,38],[62,20],[78,-2],[92,6],[108,-14],[140,-34],[180,-38]],open=[[0,54],[14,46],[36,28],[56,4],[70,-26],[90,-50],[180,-62]],swept=[[0,44],[20,40],[40,30],[56,18],[70,13],[84,10],[95,-2],[106,-24],[180,-36]],fringe=[[0,22],[48,20],[62,-2],[74,-34],[180,-54]];
 const hair={
   none:null,
   buzz:{line:crop,th:2.5,soft:1},
   short:{line:crop,th:9,top:7,part:.4},
-  quiff:{line:[[0,42],[30,40],[50,34],[64,8],[80,-10],[92,8],[104,4],[120,-28],[180,-40]],th:8,top:3,front:11,part:.7},
+  quiff:{line:[[0,43],[34,41],[52,33],[66,10],[80,-9],[92,8],[104,4],[120,-28],[180,-40]],th:8,top:3,front:11,part:.7},
   side:{line:crop,th:9,top:10,part:1},
-  curls:{line:crop,th:9,blob:17,n:15},
-  afro:{line:[[0,34],[45,32],[66,8],[84,-20],[180,-46]],th:27,blob:25,n:17},
-  bowl:{line:fringe,th:9,top:4},
-  messy:{line:[[0,28],[40,32],[60,16],[74,-14],[92,0],[120,-30],[180,-42]],th:10,spikes:1},
-  bob:{line:fringe,th:10,top:2,strands:both(S(70,-6,64,20,15),S(96,-6,66,22,16),S(128,-10,64,22,16),S(162,-14,60,22,16)),keep:.5,spread:-.05},
-  long:{line:open,th:9,top:2,strands:both(S(74,0,176,15,8),S(98,-6,196,21,10),S(126,-10,200,23,11),S(158,-14,196,24,11)),keep:.16},
-  wavy:{line:open,th:13,top:4,wave:7,strands:both(S(70,2,150,19,11),S(94,-4,172,24,13),S(124,-10,176,25,13),S(158,-14,172,25,13)),keep:.2},
-  ponytail:{line:pulled,th:7,top:3,tie:1,strands:[S(180,34,168,25,8),S(168,36,152,21,7)],keep:.05},
-  bun:{line:pulled,th:7,top:3,ball:[180,58,30]},
-  braids:{line:open,th:8,top:0,tie:1,braid:1,strands:both(S(82,-26,150,15,9)),keep:.08},
-  pigtails:{line:fringe,th:8,top:0,tie:1,strands:both(S(104,14,92,20,7)),keep:.06},
-  locs:{line:[[0,42],[36,36],[56,14],[74,-14],[180,-44]],th:12,strands:both(S(56,14,104,8.5,7),S(72,0,128,9,7),S(88,-6,138,9,7),S(104,-10,144,9,7),S(122,-12,146,9,7),S(142,-14,146,9,7),S(164,-16,146,9,7)),keep:.12},
-  scarf:{line:[[0,40],[34,34],[52,14],[60,-14],[66,-44],[180,-76]],th:13,top:2,cloth:1}};
+  curls:{line:[[0,36],[44,33],[64,12],[82,-3],[104,-2],[124,-22],[180,-38]],th:11,blob:16,n:17},
+  afro:{line:[[0,36],[45,33],[64,14],[80,-8],[110,-14],[180,-28]],th:30,blob:24,n:19,halo:1},
+  bowl:{line:fringe,th:9,top:4,fringe:1,full:1},
+  messy:{line:[[0,28],[40,32],[60,16],[74,-14],[92,0],[120,-30],[180,-42]],th:9,top:4,tufts:1},
+  bob:{line:swept,th:12,top:6,curtain:28,sweep:.62,full:1,strands:both(S(94,28,96,12,12),S(118,20,90,12,12),S(148,10,82,12,12),S(176,6,80,12,12)),keep:.6,spread:.02,shape:'bob',end:1.42,soften:8,tip:3},
+  flip:{line:swept,th:12,top:7,curtain:-16,full:1,strands:both(S(94,28,94,12,12),S(118,20,92,12,12),S(148,10,86,12,12),S(176,6,84,12,12)),keep:.5,spread:.02,shape:'flip',end:1.36,soften:4,tip:2,flick:.5},
+  long:{line:swept,th:11,top:5,curtain:16,sweep:.7,full:1,strands:both(S(94,28,212,21,10),S(116,18,218,23,11),S(146,4,218,24,11),S(176,2,220,24,11)),keep:.18,shape:'long',end:3.6,soften:14,tip:8},
+  bangs:{line:[[0,24],[50,23],[60,18],[70,14],[84,10],[95,-2],[106,-24],[180,-36]],th:11,top:5,fringe:1,full:1,strands:both(S(94,28,212,21,10),S(116,18,218,23,11),S(146,4,218,24,11),S(176,2,220,24,11)),keep:.18,shape:'long',end:3.6,soften:14,tip:8},
+  wavy:{line:swept,th:15,top:8,curtain:-20,sweep:.7,full:1,wave:5,strands:both(S(94,28,192,24,13),S(116,18,194,25,13),S(146,4,192,25,13),S(176,2,192,25,13)),keep:.22,shape:'long',end:3.3,soften:14,tip:8},
+  ponytail:{line:pulled,th:8,top:4,tie:1,strands:[S(180,40,176,30,9),S(168,42,156,26,8)],keep:.05},
+  bun:{line:pulled,th:8,top:4,ball:[180,62,33]},
+  braids:{line:open,th:8,top:0,tie:1,braid:1,strands:both(S(84,-24,150,12,10)),keep:.08},
+  pigtails:{line:fringe,th:8,top:0,fringe:1,tie:1,strands:both(S(104,14,98,24,12)),keep:.12,spread:.24},
+  locs:{line:swept,th:12,top:5,curtain:12,tuck:1,locs:1,full:1,strands:both(S(94,12,150,13,11),S(110,8,156,13,11),S(127,6,150,13,11),S(145,4,156,13,11),S(166,2,152,13,11)),keep:.12},
+  scarf:{line:[[0,40],[34,34],[52,14],[60,-14],[66,-44],[180,-76]],th:11,top:2,cloth:1,full:1}};
 // Tops. sleeve: how much of the arm it covers. hem: where it ends (0 hip, 1 neck). neck: crew, collar, jacket, hood or none.
 const tops={
   tee:{sleeve:.43,hem:-.07,neck:'crew'},
@@ -75,35 +83,51 @@ const hats={
   party:{fit:'cone'},
   headphones:{fit:'phones'},
   bow:{fit:'bow'}};
+// Shape of the head. chin: how far down it goes; jaw: how wide it is there. body gives the usual one.
+const heads={
+  oval:{chin:1.22,jaw:.6},
+  round:{chin:1.12,jaw:.84},
+  square:{chin:1.17,jaw:1},
+  long:{chin:1.36,jaw:.72},
+  heart:{chin:1.26,jaw:.3}};
 // Faces are fixed drawings: one replaces the other, nothing slides. [brow height, brow slant (+ worried, - angry), mouth curve,
-// mouth opening, mouth width, eye opening, blush, extra]
+// mouth opening, mouth width, eye opening, blush, words]. The words, separated by spaces, are what makes a face its own:
+// eyes: white (seen all around), squeeze (> <), wink, hearts, stars, spiral, up, away. brows: raise (only one).
+// mouth: smirk (one corner), grin (all teeth), grit (clenched), wail (open and crooked), wave (trembling), side (small, to one side), tongue, tip.
+// the rest: tears, tear, cry, sweat, scrunch (nose), red, green, pale.
 const faces={
-  neutral:[0,0,.12,0,.8,1,0],
-  smile:[.15,.05,.75,0,1,1,.35],
-  happy:[.45,.05,1,.55,1.12,.9,.55],
-  laugh:[.6,.1,1,.95,1.2,.12,.7],
-  joy:[.7,.1,1,.8,1.15,.12,.6,'tears'],
-  proud:[.3,-.1,.9,0,1,.12,.35],
-  shy:[.3,.5,.55,0,.7,.9,1.2,'away'],
-  love:[.5,.1,1,.4,1.05,1,.8,'hearts'],
-  amazed:[.95,.1,.8,.8,.9,1.2,.4,'stars'],
-  wink:[.3,0,.9,0,1,1,.4,'wink'],
-  sad:[.1,.85,-.7,0,.75,.85,0],
-  cry:[.2,1,-.9,.5,.85,.12,.2,'cry'],
-  worried:[.35,.75,-.35,.12,.7,1.08,0,'sweat'],
-  scared:[.9,.9,-.6,.6,.9,1.25,0,'sweat'],
-  surprised:[1.1,.15,0,.9,.55,1.25,.2],
-  doubt:[.35,0,-.25,0,.75,.8,0,'raise'],
-  thinking:[.3,.2,-.1,0,.55,.95,0,'up'],
-  focused:[-.25,-.45,.1,0,.6,.75,0],
-  angry:[-.45,-.95,-.5,0,.8,.85,0],
-  furious:[-.6,-1.15,-.8,.7,1,.9,.8],
-  hurt:[-.2,.6,-.55,.35,.85,0,.3],
-  dizzy:[.2,.5,-.2,.3,.6,1,0,'spiral'],
-  sleepy:[-.05,.35,-.05,0,.6,.45,0],
-  asleep:[.05,.1,.25,0,.6,0,.2],
-  sick:[.1,.7,-.5,.2,.8,.5,0,'green']};
-const colors={top:'#3E6FB5',inner:'#FFFFFF',bottom:'#34405E',shoes:'#F4F4F7',sole:'#D9DCE6',tie:'#E2574C',hat:'#D8503F',band:'#3A2620',apron:'#E9D8B8',glasses:'#2A2A38',extra:'#F2B63C',base:'#8C93A8'};
+  neutral:[0,.05,.12,0,.78,1,.1],
+  smile:[.15,.05,.75,0,1,1,.4],
+  happy:[.5,.05,1,.7,1.1,1,.6],
+  grin:[.35,.05,1,0,1.4,1,.6,'grin'],
+  laugh:[.8,.15,1,1,1.45,.1,.9],
+  joy:[.6,.3,1,1,1.4,.1,.8,'squeeze tears'],
+  proud:[.45,-.1,.8,0,1,.1,.4,'smirk'],
+  smirk:[.1,-.25,.8,0,1.05,.8,.2,'smirk raise'],
+  shy:[.45,.6,.6,0,.62,1,1.3,'away'],
+  love:[.55,.1,1,.85,1.2,1,1,'hearts'],
+  amazed:[.95,.1,.8,.9,.9,1.25,.5,'stars'],
+  wink:[.3,0,1,0,1,1,.5,'wink smirk raise'],
+  silly:[.5,.1,1,0,1.05,1,.6,'wink tongue raise'],
+  sad:[.25,1.05,-.8,0,.85,1,0],
+  tearful:[.3,1.15,-.6,0,.75,1,.3,'tear wave'],
+  cry:[.15,1.1,-.9,.8,1.1,.1,.5,'cry wail'],
+  worried:[.35,.8,-.2,0,.8,1.05,0,'sweat wave'],
+  scared:[1,.9,-.4,0,1,1.2,0,'white grit sweat pale'],
+  surprised:[1.15,.15,0,1,.6,1.2,.2,'white'],
+  doubt:[.1,-.1,-.3,0,1,1,0,'raise side'],
+  thinking:[.3,.15,.05,0,.8,1,0,'up side raise'],
+  focused:[-.2,-.6,.3,0,.8,1,0,'tip'],
+  bored:[0,.1,-.2,0,.9,.45,0],
+  disgust:[-.1,-.4,-.6,0,.95,.72,0,'scrunch tongue raise'],
+  angry:[-.35,-1.1,-.8,0,.95,.86,.2,'scrunch'],
+  furious:[-.55,-1.2,-.9,0,1.15,1.05,.4,'white grit scrunch red'],
+  hurt:[-.15,.5,-.5,0,.95,.1,.2,'squeeze grit'],
+  dizzy:[.3,.5,0,0,.85,1,0,'spiral wave'],
+  sleepy:[.8,.5,0,1,.75,.1,.1],
+  asleep:[.05,.15,.35,0,.6,.05,.3],
+  sick:[.1,.8,0,0,.9,.45,0,'green wave']};
+const colors={top:'#3E6FB5',inner:'#FFFFFF',bottom:'#34405E',shoes:'#F4F4F7',sole:'#D9DCE6',tie:'#E2574C',scarf:'#2F8F83',hat:'#D8503F',band:'#3A2620',apron:'#E9D8B8',glasses:'#2A2A38',extra:'#F2B63C',base:'#8C93A8'};
 const look={body:'man',skin:3,hair:'short',hairColor:'dark',top:'tee',bottom:'pants',shoes:'sneakers',build:0,colors:{}};
 // Things hands can hold. at: the point that stays in the hand (the drawing's origin). base: from there to the floor when it lies down.
 // two: half the distance between the hands. up: it stays upright; otherwise it follows the arm. weight 0..1 changes the posture.
@@ -126,6 +150,6 @@ const props={
   brush:{base:12,weight:0,svg:(c='#E2574C')=>`<rect x="-6" y="-46" width="12" height="82" rx="6" fill="#B9793F"/><rect x="-13" y="-62" width="26" height="20" rx="3" fill="#A9B2C6"/><path d="M-13-62Q-12-94 4-100 14-84 13-62Z" fill="${c}"/>`},
   key:{base:12,weight:0,svg:(c='#E3AE45')=>`<path d="M-6-20H6V-92H-6ZM6-90H22V-76H6ZM6-66H18V-54H6Z" fill="${c}"/><circle r="22" cy="-4" fill="none" stroke="${c}" stroke-width="12"/>`},
   suitcase:{base:128,weight:.6,hang:1,svg:(c='#5B6BD6')=>`<path d="M-26 34V6Q-26-3-16-3H16Q26-3 26 6V34" fill="none" stroke="#3A4059" stroke-width="9"/><rect x="-66" y="32" width="132" height="94" rx="12" fill="${c}"/><path d="M-34 32V126M34 32V126" stroke="#241A3E" stroke-opacity=".25" stroke-width="7"/>`}};
-const D={skin,hairColor,body,hair,tops,bottoms,shoes,hats,faces,colors,look,props,hands:{},gaits:{},moves:{}};
+const D={skin,hairColor,body,hair,tops,bottoms,shoes,hats,heads,faces,colors,look,props,hands:{},gaits:{},moves:{}};
 return Object.assign(D,{add(kind,more){if(!D[kind])throw Error('people.add: no '+kind+'. Use '+Object.keys(D).filter(k=>typeof D[k]==='object').join(', '));Object.assign(D[kind],more);return D;}});
 })();

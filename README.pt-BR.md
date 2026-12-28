@@ -34,6 +34,17 @@ ln -s "$PWD" ~/.codex/skills/promo-motion
 
 `npm test` confere a instalação. No app do ChatGPT para computador, a skill aparece com este ícone; o Claude Code mostra só o nome.
 
+## Seu primeiro vídeo
+
+1. **Peça,** do seu jeito:
+   ```
+   /promo-motion faz um vídeo de 20 segundos sobre a minha padaria
+   ```
+2. **Responda até três perguntas,** cada uma com uma recomendação. No primeiro vídeo, a IA mostra os estilos e, se houver pessoas, o elenco. Você escolhe, e a sua marca guarda a escolha.
+3. **Ela vai até o fim:** roteiro, voz ou legenda, cena, música e uma conferência dos próprios quadros. Quer aprovar o roteiro antes? Peça só o roteiro.
+4. **Revise no navegador.** O player abre com a cena e o som. Anote no segundo que incomodou, e a IA corrige só aquilo.
+5. **Poste.** O MP4 fica em `finished/`, e os textos para publicar estão no player.
+
 ## Usar
 
 No Claude Code, comece com `/promo-motion`. No Codex, cite a skill pelo nome. Escreva no seu idioma: ela responde nele.
@@ -54,9 +65,9 @@ No Claude Code, comece com `/promo-motion`. No Codex, cite a skill pelo nome. Es
 
 ## Escolha o visual
 
-![A mesma xícara de café em oito estilos](docs/img/styles-pt.jpg)
+<p align="center"><img src="docs/img/styles-pt.jpg" width="560" alt="A mesma xícara de café em nove estilos"></p>
 
-A mesma cena em oito estilos. Em cima: limpo, massinha, editorial, noite. Embaixo: caderno, recorte de papel, pixel, impresso. A cor principal da sua marca continua em todos; a IA recomenda um e você decide.
+A mesma cena em nove estilos. Em cima: limpo, massinha, editorial. No meio: noite, caderno, recorte de papel. Embaixo: pixel, impresso, recife. A cor principal da sua marca continua em todos; a IA recomenda um e você decide.
 
 **Faltou algum? [Mande o seu estilo](CONTRIBUTING.md#send-a-style).** É uma pasta com um arquivo CSS e uma descrição curta.
 
@@ -64,7 +75,23 @@ A mesma cena em oito estilos. Em cima: limpo, massinha, editorial, noite. Embaix
 
 ![As camadas do corpo, os rostos, os cabelos e os animais](docs/img/people.jpg)
 
-Todo personagem usa o mesmo esqueleto. Assim, a IA escreve o que a pessoa faz, e não onde fica cada cotovelo:
+Todo personagem usa o mesmo esqueleto. Assim, a IA escreve o que a pessoa faz, e não onde fica cada cotovelo.
+
+- **Você escolhe** homem, mulher, adolescente ou criança, porte, tom de pele, cabelo, roupa, chapéu e o que vai nas mãos. A IA pode criar um cabelo, uma roupa ou um objeto novo sem mexer no esqueleto.
+- **Ela mostra o elenco antes.** No primeiro vídeo com pessoas, a IA propõe duas ou três com a cara do seu público, em uma imagem, e recomenda uma. As escolhidas ficam na pasta da sua marca, e a mesma pessoa volta no próximo vídeo.
+- **Movimentos prontos:** andar, correr, pular, agachar, sentar, subir, empurrar, levantar, jogar, tropeçar, cair, dançar e outros.
+- **Contato.** O braço contorna o corpo em vez de atravessar, o pé não escorrega e a mão alcança o que segura. Chão, teto, paredes e degraus param o personagem.
+- **Camadas:** roupa, corpo, músculos, ossos e raio-x, com uma janela que mostra só uma parte.
+- **Animais:** cachorro, filhote, gato, coelho, cavalo, vaca e pássaro.
+- **31 expressões** que trocam na hora. No celular, dá para ler melhor do que um rosto que se mexe o tempo todo. Quem fala é a sobrancelha e a boca:
+
+![As expressões, de neutro, sorriso e risada a susto, fúria, tontura e enjoo](docs/img/expressions.jpg)
+
+**As mesmas pessoas nos nove estilos.** O estilo muda o desenho, o elenco continua seu:
+
+![Nia, Bia e Otto em nove estilos: limpo, massinha, editorial, noite, caderno, recorte de papel, pixel, impresso e recife](docs/img/cast-styles.jpg)
+
+<details><summary>Ver como a IA escreve uma cena</summary>
 
 ```js
 const room = M.world(stage, { floor: 1500 });
@@ -76,17 +103,7 @@ room.person({ body: 'woman', skin: 6, hair: 'curls', top: 'shirt' }, [
 ]);
 ```
 
-- **Você escolhe** homem, mulher, adolescente ou criança, porte, tom de pele, cabelo, roupa, chapéu e o que vai nas mãos. A IA pode criar um cabelo, uma roupa ou um objeto novo sem mexer no esqueleto.
-- **Ela mostra o elenco antes.** No primeiro vídeo com pessoas, a IA propõe duas ou três com a cara do seu público, em uma imagem, e recomenda uma. As escolhidas ficam na pasta da sua marca, e a mesma pessoa volta no próximo vídeo.
-- **Movimentos prontos:** andar, correr, pular, agachar, sentar, subir, empurrar, levantar, jogar, tropeçar, cair, dançar e outros.
-- **Contato.** O braço contorna o corpo em vez de atravessar, o pé não escorrega e a mão alcança o que segura. Chão, teto, paredes e degraus param o personagem.
-- **Camadas:** roupa, corpo, músculos, ossos e raio-x, com uma janela que mostra só uma parte.
-- **Rostos fixos que trocam.** No celular, dá para ler melhor do que um rosto que se mexe o tempo todo.
-- **Animais:** cachorro, filhote, gato, coelho, cavalo, vaca e pássaro.
-
-**As mesmas pessoas nos oito estilos.** O estilo muda o desenho, o elenco continua seu:
-
-![Nia, Otto e Bia em oito estilos: limpo, massinha, editorial, noite, caderno, recorte de papel, pixel e impresso](docs/img/cast-styles.jpg)
+</details>
 
 É desenho plano com física simplificada: serve para contar uma história, não para ensinar medicina. [Como a IA usa](skill/references/people.md).
 
@@ -160,6 +177,8 @@ flowchart TB
 4. **O Chromium abre a página cinco vezes** e fotografa 30 quadros por segundo de vídeo, cada cópia com uma parte.
 5. **O ffmpeg junta** quadros, voz, música e efeitos.
 
+<details><summary>Todas as partes, e as ferramentas de terceiros</summary>
+
 ### Feito aqui
 
 | Parte | Onde | O que faz |
@@ -168,7 +187,7 @@ flowchart TB
 | **Personagens** | [`motor/people/`](skill/motor/people) | Esqueleto, contato, movimentos, roupas, rostos, objetos e animais |
 | **Player de revisão** | [`motor/player.js`](skill/motor/player.js) | Cena, roteiro, som e anotações em uma tela |
 | **Sintetizador** | [`tools/synth.mjs`](skill/tools/synth.mjs) | Música e efeitos por cálculo, sem gravação |
-| **Estilos** | [`styles/`](skill/styles) | Oito visuais para a mesma cena |
+| **Estilos** | [`styles/`](skill/styles) | Nove visuais para a mesma cena |
 | **Gravação e mixagem** | [`tools/`](skill/tools) `render`, `mix`, `make` | Comandam o Chromium e o ffmpeg, e abaixam a música quando alguém fala |
 | **Conferência** | `check`, `look`, `length` | Acham texto cortado, tela vazia e roteiro longo demais |
 | **Fotos dos quadros** | [`tools/sheet.mjs`](skill/tools/sheet.mjs) | Uma imagem com os segundos exatos que você pedir, para a IA ver o vídeo antes de você |
@@ -184,6 +203,8 @@ flowchart TB
 | **[Playwright](https://playwright.dev) e Chromium** | Microsoft e projeto Chromium | Abrem a página e fotografam os quadros, usando a placa de vídeo | Grátis |
 | **[ffmpeg](https://ffmpeg.org)** | Projeto FFmpeg | Monta o MP4 e nivela o som | Grátis |
 | **[Blender](https://www.blender.org)** | Blender Foundation | Imagens de um mascote 3D, só quando a marca tem um | Grátis |
+
+</details>
 
 Sem React e sem Three.js; se uma cena precisar de 3D, dá para incluir. Um vídeo de 38 segundos foi gravado em cerca de 20, com uma RTX 2080 SUPER. Sem placa de vídeo também funciona, mais devagar (`RENDER_GL=cpu`).
 

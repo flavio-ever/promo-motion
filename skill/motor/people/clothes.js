@@ -5,7 +5,7 @@
   const { proj } = D;
   const { sin, cos, abs, PI, min, max, hypot } = Math;
   const rad = Math.PI / 180;
-  const { f1, pt, mix2, shade, light, circle, oval, rod, cuff, curve, open, line, poly } = M.draw2d;
+  const { f1, pt, mix2, tone, shade, light, circle, oval, rod, cuff, curve, open, line, poly } = M.draw2d;
   const { handOf, handShape, gaps, bareFoot, footOf, sides, skull, onHead, face, hair } = D.parts;
 
   const doll = (L) => ({
@@ -394,12 +394,21 @@
     const H = [],
       K = [],
       BK = [],
+      MD = [], // hair over the shoulders and under the head
       top = [],
       S = skull(r),
+      tint = [
+        ['red', '#E0402F', 0.34],
+        ['green', '#A9CC6A', 0.46],
+        ['pale', '#DCE6F5', 0.4],
+      ].find(([n]) => (r.P.f[7] || '').includes(n)),
+      fc = tint ? tone(sk, tint[1], tint[2]) : sk,
       R = B.R,
       sy = sin(r.ht * rad);
     ids.headPath.setAttribute('d', S.d);
-    if (!(L.st && L.st.cloth))
+    const tuck = L.st && L.st.tuck, // the hair goes behind the ears
+      covered = L.st && !tuck && (L.st.cloth || (L.st.full && L.st.strands) || ((L.st.full || L.st.halo) && !L.hat)); // ears under the hair
+    if (!covered)
       for (const s of [-1, 1]) {
         const p = onHead(r, s * 93, -9, 2);
         if (p[2] < -R * 0.35 && abs(sy) > 0.25) continue;
@@ -409,18 +418,22 @@
             e = [x, R * 0.13],
             W = R * lerp(0.15, 0.2, p[2] / R);
           K.push(
-            [oval(e, W, R * 0.25), sk, { edge: [shade(sk, 0.16), 2.4] }],
+            [oval(e, W, R * 0.25), fc, { edge: [shade(fc, 0.16), 2.4] }],
             [
               `M${pt([e[0] + z * W * 0.35, e[1] - R * 0.12])}Q${pt([e[0] - z * W * 0.75, e[1] - R * 0.12])} ${pt([e[0] - z * W * 0.3, e[1] + R * 0.06])}`,
-              shade(sk, 0.24),
+              shade(fc, 0.24),
               { stroke: 3 },
             ],
           );
-        } else H.push([circle([x, R * 0.12], R * 0.19), sk], [circle([x, R * 0.12 + 1], R * 0.1), shade(sk, 0.17)]);
+        } else
+          (tuck && p[2] > -R * 0.1 ? K : H).push(
+            [circle([x, R * 0.12], R * 0.19), fc],
+            [circle([x + s * R * 0.03, R * 0.12 + 1], R * 0.09), tone(fc, '#CF3F35', 0.28)],
+          );
         if (L.earrings) K.push([circle([x, R * 0.39], R * 0.07), c.extra]);
       }
     H.push(
-      [S.d, sk],
+      [S.d, fc],
       [
         `M${pt([R * 0.5, -R])}Q${pt([R * 0.86, 0])} ${pt([R * 0.18 + S.cx, S.J * 1.02])}L${pt([R * 1.3, S.J])}L${pt([R * 1.3, -R])}Z`,
         '#693732',
@@ -428,11 +441,14 @@
       ],
     );
     const EAR = K.splice(0);
-    face(r, ids, sk, H, K);
-    K.push(...EAR);
-    hair(r, w, BK, top, ids);
+    face(r, ids, fc, H, K);
+    const over = L.hat !== 'headphones'; // the ear is in front of the hair
+    if (!over && !tuck) K.push(...EAR);
+    hair(r, w, BK, MD, top, ids);
+    if (over) top.push(...EAR);
     b.put('head', H);
     b.put('hairB', BK);
+    b.put('hairM', MD);
     b.put('hairF', [...K, ...top, ...(K.last || [])]);
     return { skirt: !!skirt };
   }

@@ -43,6 +43,18 @@ Object.assign(
       return v;
     };
 
+    // A style may bring its own few colours for people (--people-skin, --people-hair, --people-cloth, as #rrggbb with spaces): each colour
+    // becomes the closest one there, and each tone of skin always the same one.
+    const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)),
+      dye = (kind, c, tone) => {
+        const P = (M.token ? M.token('people-' + kind, '') : '').split(/\s+/).filter(Boolean);
+        if (!P.length || !/^#[0-9a-f]{6}$/i.test(c)) return c;
+        if (tone) return P[(Math.round(tone) - 1) % P.length];
+        const far = (p) => rgb(p).reduce((s, v, i) => s + (v - rgb(c)[i]) ** 2, 0);
+        return P.reduce((a, b) => (far(b) < far(a) ? b : a));
+      };
+    D.dye = dye;
+
     // Young bodies always wear at least a tank top and shorts, and a woman's bare top is a plain one.
     function build(look) {
       const L = { ...D.look, ...look };
@@ -61,6 +73,12 @@ Object.assign(
       B.ar = B.ar.map((x) => x * h);
       B.lr = B.lr.map((x) => x * h);
       B.belly = max(0, L.build) * 26;
+      B.chin = b.young ? 1.1 : 1.22;
+      if (L.head) {
+        const h = pick('heads', L.head);
+        B.jaw = h.jaw;
+        B.chin = h.chin - (b.young ? 0.1 : 0);
+      }
       const top = pick('tops', L.top),
         bottom = pick('bottoms', L.bottom);
       pick('hair', L.hair);
@@ -68,11 +86,12 @@ Object.assign(
       return {
         ...L,
         B,
-        c: { ...D.colors, ...L.colors },
+        c: Object.fromEntries(Object.entries({ ...D.colors, ...L.colors }).map(([k, v]) => [k, dye('cloth', v)])),
         Top: top,
         Bottom: bottom,
-        skinC: typeof L.skin === 'string' ? L.skin : D.skin[clamp(Math.round(L.skin), 1, 8) - 1],
-        hairC: D.hairColor[L.hairColor] || L.hairColor,
+        skinC:
+          typeof L.skin === 'string' ? dye('skin', L.skin) : dye('skin', D.skin[clamp(Math.round(L.skin), 1, 8) - 1], L.skin),
+        hairC: dye('hair', D.hairColor[L.hairColor] || L.hairColor),
         st: D.hair[L.hair],
         ankle: b.young ? 17 : 21,
         H: B.torso + B.leg[0] + B.leg[1] + 21 + B.neck + B.R * 2.3,
@@ -513,7 +532,7 @@ Object.assign(
           ro = r.roll * rad;
         const C = proj(r.C),
           root = Q.map(([q, lat]) => {
-            const p = headPt(r, q, lat, st.tie ? st.th * 0.35 : -4);
+            const p = headPt(r, q, lat, st.tie ? st.th * 0.35 : st.locs ? 1 : -3);
             return [p[0] + px, p[1], p[2]];
           });
         if (last != null && abs(px - last) > 60) {
@@ -534,7 +553,9 @@ Object.assign(
           const c = X[j],
             v = V[j],
             seg = l / (NODE - 1),
-            loose = st.tie && abs(root[j][2]) > R * 0.4; // braids on the sides fall straight, in front of or behind the body
+            // what grows on the near side falls straight, over the shoulder; the rest goes around the head and the back
+            free = 1 - smooth(clamp((abs(root[j][2]) / R - 0.2) / 0.4)),
+            turn = st.end ? 0 : side * (st.tie || root[j][2] > 0 ? free : 1); // the outline of loose hair already goes around
           c[0] = root[j].slice(0, 2);
           for (let m = 1; m < NODE; m++) {
             const p = c[m],
@@ -555,20 +576,18 @@ Object.assign(
               p[1] = c[m - 1][1] + (dy / d) * seg;
             };
             fix(); // a strand does not stretch
-            const hx = p[0] - px - C[0],
-              hy = p[1] - C[1],
-              hd = hypot(hx, hy / 1.08),
+            // out of the head, always towards the back and never over the face
+            const hx = (p[0] - px - C[0]) * back,
+              hy = (p[1] - C[1]) / 1.08,
               rr = R * 0.92;
-            if (hd < rr && side > 0 && !loose && (root[j][0] - px - C[0]) * back > -R * 0.2) {
-              p[0] += (hx / hd) * (rr - hd) * side;
-              p[1] += (hy / hd) * (rr - hd) * side;
-            }
-            if (side > 0 && (root[j][0] - px - C[0]) * back > -R * 0.25 && !loose) {
+            if (turn > 0 && abs(hy) < rr && (root[j][0] - px - C[0]) * back > -R * 0.2)
+              p[0] += back * max(0, sqrt(rr * rr - hy * hy) - hx) * turn;
+            if (turn > 0 && (root[j][0] - px - C[0]) * back > -R * 0.25) {
               const kk = (-p[1] - r.H[1]) / L.B.torso;
               if (kk > 0 && kk < 1) {
                 const cx = r.spine(kk)[0] + px,
                   edge = cx + back * (r.Dp(kk) * abs(sy) * 0.94 + 4);
-                if ((p[0] - edge) * back < 0) p[0] = lerp(p[0], edge, side);
+                if ((p[0] - edge) * back < 0) p[0] = lerp(p[0], edge, turn);
               }
             }
             const fl = -r.P.base - 4;

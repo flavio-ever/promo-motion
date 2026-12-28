@@ -1,0 +1,7 @@
+/* sea water and coral: few flat colors, no gradient, and even the skin of the people is one of them */
+:root{--day:#BFF1FB;--dusk:#7FD3E6;--night:#064B4A;--head:#064B4A;--ink:#064B4A;--muted:#2B6F75;--tile:#FDFBF9;
+--people-skin:#FFC1D3 #FF8A8A #FFA9B8 #F96F78;--people-hair:#064B4A #0E6C69;--people-cloth:#FDFBF9 #45C3E4 #064B4A #FFCF5C}
+.blob{display:none}#bg::before{content:'';position:absolute;left:50%;top:46%;width:1320px;height:1320px;margin:-660px;border-radius:50%;background:#94E4F4}
+.push,.card,.photo{border-radius:44px;background:#FDFBF9;box-shadow:0 16px 0 #064B4A}.card .btn{border-radius:40px}
+.art .c2,.art .c5{fill:#064B4A}.art .c3{fill:#FDFBF9}.art .c4{fill:#5CCBE3}.art .line{stroke:#FDFBF9}
+#cap{letter-spacing:-.5px}

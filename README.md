@@ -34,6 +34,17 @@ ln -s "$PWD" ~/.codex/skills/promo-motion
 
 `npm test` checks the installation. In the ChatGPT desktop app, the skill appears with this icon; Claude Code shows skills by name only.
 
+## Your first video
+
+1. **Ask,** in your language:
+   ```
+   /promo-motion make a 20-second video about my bakery
+   ```
+2. **Answer up to three questions,** each with a recommendation. In the first video, the AI shows you the styles and, if there are people, the cast. You pick, and your brand keeps the choice.
+3. **It goes to the end:** script, voice or captions, scene, music and a check of its own frames. To approve the script first, ask for the script only.
+4. **Review in the browser.** The player opens with the scene and the sound. Leave a note at the second that bothers you, and the AI fixes only that.
+5. **Post it.** The MP4 is in `finished/`, with the texts to publish in the player.
+
 ## Use
 
 In Claude Code, start with `/promo-motion`. In Codex, mention the skill by name. Write in your language: it answers in it.
@@ -54,9 +65,9 @@ In Claude Code, start with `/promo-motion`. In Codex, mention the skill by name.
 
 ## Choose the look
 
-![The same coffee cup in eight styles](docs/img/styles.jpg)
+<p align="center"><img src="docs/img/styles.jpg" width="560" alt="The same coffee cup in nine styles"></p>
 
-The same scene in eight styles. Top: clean, clay, editorial, night documentary. Bottom: notebook, paper cut, pixel, two-ink print. Your brand's main color stays in all of them; the AI recommends one and you decide.
+The same scene in nine styles. Top: clean, clay, editorial. Middle: night documentary, notebook, paper cut. Bottom: pixel, two-ink print, reef. Your brand's main color stays in all of them; the AI recommends one and you decide.
 
 **Missing one? [Send your style](CONTRIBUTING.md#send-a-style).** It is a folder with a CSS file and a short description.
 
@@ -64,7 +75,23 @@ The same scene in eight styles. Top: clean, clay, editorial, night documentary. 
 
 ![The layers of a body, the faces, the hair and the animals](docs/img/people.jpg)
 
-Every character stands on the same skeleton, so the AI writes what the person does, not where each elbow goes:
+Every character stands on the same skeleton, so the AI writes what the person does, not where each elbow goes.
+
+- **You choose** man, woman, teen or child, build, skin tone, hair, clothes, hat and what is in the hands. The AI can add a new hairstyle, outfit or object without touching the skeleton.
+- **It shows you the cast first.** In the first video with people, the AI proposes two or three who look like your audience, in a picture, and recommends one. The chosen ones stay in your brand folder, so the same person comes back in the next video.
+- **Ready-made moves:** walk, run, jump, crouch, sit, climb, push, lift, throw, trip, fall, dance and more.
+- **Contact.** An arm goes around the body instead of through it, feet do not slide, hands reach what they hold. Floor, ceiling, walls and steps stop the character.
+- **Layers:** clothes, body, muscles, bones and x-ray, with a window that shows only one part.
+- **Animals:** dog, puppy, cat, rabbit, horse, cow and bird.
+- **31 expressions** that switch at once, which reads better on a phone than a face that never stops moving. The eyebrows and the mouth do the talking:
+
+![The expressions, from neutral, smile and laugh to scared, furious, dizzy and sick](docs/img/expressions.jpg)
+
+**The same people in the nine styles.** The style changes the drawing, the cast stays yours:
+
+![Nia, Bia and Otto in nine styles: clean, clay, editorial, night, notebook, paper cut, pixel, print and reef](docs/img/cast-styles.jpg)
+
+<details><summary>See how the AI writes a scene</summary>
 
 ```js
 const room = M.world(stage, { floor: 1500 });
@@ -76,17 +103,7 @@ room.person({ body: 'woman', skin: 6, hair: 'curls', top: 'shirt' }, [
 ]);
 ```
 
-- **You choose** man, woman, teen or child, build, skin tone, hair, clothes, hat and what is in the hands. The AI can add a new hairstyle, outfit or object without touching the skeleton.
-- **It shows you the cast first.** In the first video with people, the AI proposes two or three who look like your audience, in a picture, and recommends one. The chosen ones stay in your brand folder, so the same person comes back in the next video.
-- **Ready-made moves:** walk, run, jump, crouch, sit, climb, push, lift, throw, trip, fall, dance and more.
-- **Contact.** An arm goes around the body instead of through it, feet do not slide, hands reach what they hold. Floor, ceiling, walls and steps stop the character.
-- **Layers:** clothes, body, muscles, bones and x-ray, with a window that shows only one part.
-- **Fixed faces that switch**, which read better on a phone than a face that never stops moving.
-- **Animals:** dog, puppy, cat, rabbit, horse, cow and bird.
-
-**The same people in the eight styles.** The style changes the drawing, the cast stays yours:
-
-![Nia, Otto and Bia in eight styles: clean, clay, editorial, night, notebook, paper cut, pixel and print](docs/img/cast-styles.jpg)
+</details>
 
 It is flat drawing with simplified physics: good for telling a story, not for teaching medicine. [How the AI uses them](skill/references/people.md).
 
@@ -160,6 +177,8 @@ flowchart TB
 4. **Chromium opens the page five times** and photographs 30 frames per second of video, each copy taking a part.
 5. **ffmpeg joins** frames, voice, music and effects.
 
+<details><summary>Every part, and the tools made by others</summary>
+
 ### Made here
 
 | Part | Where | What it does |
@@ -168,7 +187,7 @@ flowchart TB
 | **Characters** | [`motor/people/`](skill/motor/people) | Skeleton, contact, moves, clothes, faces, props and animals |
 | **Review player** | [`motor/player.js`](skill/motor/player.js) | Scene, script, sound and notes on one screen |
 | **Synthesizer** | [`tools/synth.mjs`](skill/tools/synth.mjs) | Music and effects by calculation, no recordings |
-| **Styles** | [`styles/`](skill/styles) | Eight looks for the same scene |
+| **Styles** | [`styles/`](skill/styles) | Nine looks for the same scene |
 | **Render and mix** | [`tools/`](skill/tools) `render`, `mix`, `make` | Drive Chromium and ffmpeg, and lower the music under the voice |
 | **Checkers** | `check`, `look`, `length` | Find cut text, empty screens and scripts that are too long |
 | **Frame photos** | [`tools/sheet.mjs`](skill/tools/sheet.mjs) | One picture with the exact seconds you ask for, so the AI sees the video before you do |
@@ -184,6 +203,8 @@ flowchart TB
 | **[Playwright](https://playwright.dev) and Chromium** | Microsoft and the Chromium project | Open the page and photograph the frames, using the graphics card | Free |
 | **[ffmpeg](https://ffmpeg.org)** | FFmpeg project | Builds the MP4 and levels the sound | Free |
 | **[Blender](https://www.blender.org)** | Blender Foundation | Images of a 3D mascot, only when the brand has one | Free |
+
+</details>
 
 No React and no Three.js; a scene that needs 3D can load it. A 38-second video rendered in about 20 seconds on an RTX 2080 SUPER. It also works without a graphics card, slower (`RENDER_GL=cpu`).
 

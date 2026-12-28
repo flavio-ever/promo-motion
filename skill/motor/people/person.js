@@ -19,8 +19,6 @@
         mouth: id + 'm',
         beard: id + 'r',
         hair: id + 'a',
-        shine: id + 'g',
-        flow: id + 'f',
         trunk: id,
         beardPath: cp('r'),
         hairPath: cp('a'),
@@ -29,29 +27,12 @@
         trunkPath: cp(''),
         bodyPath: cp('b'),
       },
-      grad = mk('linearGradient', df, { id: id + 'g', x1: 0.2, y1: 0, x2: 0.45, y2: 1 }),
-      grad2 = mk('linearGradient', df, { id: id + 'f', x1: 0, y1: 0, x2: 0, y2: 1 }),
       wipe = mk('rect', mk('clipPath', df, { id: id + 'w' }), { x: -2000, width: 6000, y: -2000, height: 6000 }),
       g = mk('g', out),
       b = brush(g, PARTS),
       L = build(layer === 'body' ? doll(look) : look);
+    ids.mouthPath.setAttribute('clip-path', `url(#${id}h)`); // teeth and tongue end where the face ends
     const slot = {};
-    if (L.st) {
-      const cl = !!L.st.cloth,
-        falls = L.st.strands && !L.st.tie;
-      for (const [o, c] of [
-        [0, light(L.hairC, cl ? 0.08 : 0.15)],
-        [0.42, L.hairC],
-        [1, falls ? L.hairC : shade(L.hairC, cl ? 0.1 : 0.26)],
-      ])
-        mk('stop', grad, { offset: o, 'stop-color': c });
-      if (falls)
-        for (const [o, c] of [
-          [0.3, L.hairC],
-          [1, shade(L.hairC, 0.24)],
-        ])
-          mk('stop', grad2, { offset: o, 'stop-color': c });
-    }
     return {
       show(v) {
         out.style.display = v ? '' : 'none';
@@ -83,7 +64,7 @@
             : layer === 'bones' || layer === 'xray'
               ? bones(b, ids, r, w, layer === 'xray')
               : dressed(b, ids, r, w);
-        for (const n of ['head', 'hairB', 'hairF']) b.part[n].setAttribute('transform', turned(r));
+        for (const n of ['head', 'hairB', 'hairM', 'hairF']) b.part[n].setAttribute('transform', turned(r));
         for (const n of ['held0', 'held1', 'held2']) {
           const h = held.find((q) => 'held' + q.hand === n),
             G = b.part[n];
@@ -131,11 +112,13 @@
         else o.push(...legs, 'pelvis', 'skirt', 'torso');
         if (how.skirt && r.L.Top.skirt) o.push('torso');
         const mid = [0, 1].filter((i) => !behind(i) && !over(i)),
-          front = (i) => r.arm[i].end[2] > r.C[2] - 6 || (two && abs(sz) > 0.5),
+          front = (i) =>
+            (r.arm[i].end[2] > r.C[2] - 6 && !(L.st && (L.st.strands || L.st.cloth) && r.arm[i].end[1] < r.spine(0.45)[1])) ||
+            (two && abs(sz) > 0.5), // hair falls over an arm at rest
           low = mid.filter((i) => !front(i)),
           hi = mid.filter(front);
-        if (backView) o.push(...mid.flatMap(arm), 'head', 'hairB', 'hairF');
-        else o.push('head', ...low.flatMap(arm), 'hairF');
+        if (backView) o.push(...mid.flatMap(arm), 'head', 'hairB', 'hairM', 'hairF');
+        else o.push(...low.flatMap(arm), 'hairM', 'head', 'hairF');
         if (two && !backView) o.push('held2');
         if (!backView) o.push(...hi.flatMap(arm));
         for (const i of [0, 1]) if (over(i)) o.push(...arm(i));

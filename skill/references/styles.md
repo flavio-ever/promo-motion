@@ -31,6 +31,7 @@ A folder in `styles/`, named in lowercase:
 - Never set `--accent`: it belongs to the brand. Set `--day`, `--dusk`, `--night`, `--head`, `--ink`, `--muted`, `--tile` as `#rrggbb`.
 - What it can touch: `#stage`, `#bg::before/::after`, `.blob`, `.card`, `.btn`, `.push`, `.photo`, `.figure`, `#cap`, and drawings marked `class="art"`
   (shapes `c1`–`c5`, lines `line`).
+- `--people-skin`, `--people-hair`, `--people-cloth`: a few `#rrggbb` separated by spaces, and people and animals wear only those (see `reef`).
 - `--fps:12` holds each pose, like stop motion. No CSS animation or transition, nothing from the internet: textures are SVG inside the CSS.
 - Text must be readable on a phone, and the caption must contrast with the background.
 - Inspired by a technique (cut paper, clay, two-ink print), never by a named artist, studio or film.

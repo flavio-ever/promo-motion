@@ -185,7 +185,7 @@ Object.assign(
       const kind = look.kind || 'dog',
         K = pick('animals', kind),
         L = { ...K, ...look, colors: { ...K.colors, ...look.colors } },
-        c = L.colors,
+        c = Object.fromEntries(Object.entries(L.colors).map(([k, v]) => [k, D.dye('cloth', v)])),
         h = L.h,
         W = world,
         [box, svg] = sheet(parent, 'animal art'),

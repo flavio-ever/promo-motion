@@ -53,12 +53,13 @@ any [style](styles.md) by itself.
 | --- | --- |
 | `body` | man, woman, teen, child; `build` from -0.4 (thin) to 1 (heavy) |
 | `skin` | 1 (light) to 8 (deep), or a color |
-| `hair` | none, buzz, short, quiff, side, curls, afro, bowl, messy, bob, long, wavy, ponytail, bun, braids, pigtails, locs, scarf; `hairColor` black, dark, brown, auburn, ginger, blond, gray, white, or a color |
+| `head`, `nose` | head: oval, round, square, long, heart; nose: long, big, wide, button, dot. Vary them: they tell people apart before the clothes do |
+| `hair` | none, buzz, short, quiff, side, curls, afro, bowl, messy, bob (straight, to the chin), flip (short, ends turned out), long, bangs (long, with a straight fringe), wavy, ponytail, bun, braids, pigtails, locs, scarf; `hairColor` black, dark, brown, auburn, ginger, blond, gray, white, or a color |
 | `top` | tee, polo, long, shirt, hoodie, blazer, coat, tank, dress |
 | `bottom`, `shoes` | pants, leggings, shorts, skirt, longskirt; sneakers, boots, flats, barefoot |
 | `hat` | cap, beanie, straw, fedora, helmet, chef, crown, party, headphones, bow |
-| also | `glasses` (true, 'sun'), `beard`, `moustache`, `earrings`, `watch`, `tie`, `apron`, `logo` and `stripe` (colors), `lipstick`, `blush` |
-| `colors` | top, inner, bottom, shoes, sole, hat, band, tie, apron, glasses, extra, base |
+| also | `lashes` (the eye like a comma; women have it unless false), `glasses` (true, 'sun'), `beard`, `moustache`, `earrings`, `watch`, `tie`, `apron`, `logo` and `stripe` (colors), `lipstick`, `blush`, `freckles`, `wrinkles` |
+| `colors` | top, inner, bottom, shoes, sole, hat, band, tie, scarf, apron, glasses, extra, base |
 
 Vary skin, hair, age and build in a group, and do not tie a role to a type of person. No uniform or logo of a real company.
 
@@ -77,7 +78,7 @@ Each key starts at `t`; `d` is how long it takes to arrive. Combine as many as n
 | `x` | appears there: only out of the frame or at a cut |
 | `do` | wave, point, thumbsup, clap, celebrate, dance, yes, no, think, shrug, idea, facepalm, despair, cry, crossarms, call, text, drink, bow, crouch, kneel, sit, stand, lookaround, stretch, sneeze, faint, getup, sleep, push, type, knock, kick; with `for` (seconds) and `hand` |
 | `a`, `b`, `arms` | the hand on the left of the screen, the one on the right, or both: rest, wave, up, cheer, open, shrug, point, me, thumb, stop, hold, show, lift, hip, back, heart, belly, crossed, think, ear, head, eyes, mouth, lap… or a point `[x,y]`, or `t=>[x,y]` |
-| `face` | neutral, smile, happy, laugh, joy, proud, shy, love, amazed, wink, sad, cry, worried, scared, surprised, doubt, thinking, focused, angry, furious, hurt, dizzy, sleepy, asleep, sick |
+| `face` | neutral, smile, happy, grin, laugh, joy, proud, smirk, shy, love, amazed, wink, silly, sad, tearful, cry, worried, scared, surprised, doubt, thinking, focused, bored, disgust, angry, furious, hurt, dizzy, sleepy, asleep, sick |
 | `turn`, `headTurn`, `nod`, `tilt`, `lean`, `bow` | degrees; `look:[x,y]` moves only the eyes, -1 to 1 |
 | `crouch`, `kneel`, `sit: height`, `lie: 1 or -1` | postures; `sit` needs a seat drawn at that height (`185*s` px) |
 | `talk` | 0 to 1: the mouth moves. Turn it on and off with the voice of that person |
@@ -113,7 +114,7 @@ Everything is data. Add it in the brand's `cast.js` or in the scene, and it gets
 ```js
 M.people.add('hair',{mohawk:{line:[[0,48],[40,60],[90,70],[180,-20]],th:4,front:4,top:34}});
 M.people.add('hands',{cast:{at:[.3,.1,.8],pole:[.6,-1,0],hand:'grip'}});        // out, up, forward, in arm lengths; pole: where the elbow points
-M.people.add('faces',{smug:[.2,-.3,.6,0,.8,.6,.2,'raise']});                    // the 8 numbers are explained in people/looks.js
+M.people.add('faces',{smug:[.2,-.3,.6,0,.8,.6,.2,'smirk raise']});              // 7 numbers and words such as white, grit, sweat: people/looks.js
 M.people.add('moves',{fish:({t,h})=>[{t,[h]:'cast',lean:-6},{t:t+.6,lean:4,d:.3}]});   // returns ordinary keys
 M.people.add('props',{rod:{base:20,weight:.1,svg:(c='#6B5744')=>`<path d="M0 30L60-220" stroke="${c}" stroke-width="7"/>`}});
 ```
@@ -121,7 +122,7 @@ M.people.add('props',{rod:{base:20,weight:.1,svg:(c='#6B5744')=>`<path d="M0 30L
 Also `body`, `tops`, `bottoms`, `hats`, `gaits`, `skin`, `hairColor` and `animals`. A brand's own character starts from a body and changes proportions, colors and hair;
 keep the skeleton. Tried it in two videos? Bring it to `motor/people/`, without the brand's name, and to the catalog.
 
-Which file: `looks.js` data · `body.js` bones, limits, contact, world, hair · `moves.js` time · `face.js`, `hair.js`, `clothes.js`, `inside.js` drawing · `person.js` layers and order · `things.js` · `animals.js`. After a change:
+Which file: `looks.js` data · `body.js` bones, limits, contact, world, hair · `moves.js` time · `face.js`, `hair.js`, `loose.js`, `clothes.js`, `inside.js` drawing · `person.js` layers and order · `things.js` · `animals.js`. After a change:
 `node tools/people.test.mjs` (bones, feet, contact) and look at the catalog.
 
 **Limits:** flat drawing seen from the front of the stage; no fingers one by one; hands rest on the body, they do not pull the clothes; people do not avoid each other by themselves.

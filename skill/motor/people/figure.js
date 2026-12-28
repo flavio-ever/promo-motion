@@ -4,10 +4,11 @@
   const { proj } = D;
   const { sin, cos, abs, max, hypot, atan2 } = Math;
   const rad = Math.PI / 180;
-  const { f1, pt, circle, rod, curve, line } = M.draw2d;
+  const { f1, pt, circle, rod, curve, line, poly, hull } = M.draw2d;
 
   const PARTS = [
     'hairB',
+    'hairM',
     'arm0',
     'held0',
     'fing0',
@@ -177,19 +178,48 @@
       },
     };
   };
+  // The head is made of volumes, in units of its radius, y up and z to the front: the round skull, the cheeks, the corners of the jaw and the chin.
+  // Its outline is the skin pulled over them from where it is seen, so front, three quarters and side come from the same head.
+  const volumes = (B) => {
+    const w = B.jaw,
+      ch = B.chin,
+      rc = 0.36 + 0.12 * w,
+      rj = 0.32;
+    return [
+      ...[-1, 1].map((s) => [s * 0.42, -0.42, 0.24, 0.52]), // cheeks
+      ...[-1, 1].map((s) => [s * (0.24 + 0.4 * w), -(ch - rj - 0.3 + 0.12 * w), 0.05, rj]),
+      ...[-1, 1].map((s) => [s * 0.22 * w, -(ch - rc), 0.56, rc]),
+    ];
+  };
+  // a point of the face in those units, turned and nodded with the head
+  const faceAt = (r, x, y, z) => {
+    const R = r.L.B.R,
+      n = r.nod * rad,
+      a = r.ht * rad,
+      z1 = z * cos(n) + y * sin(n);
+    return [(x * cos(a) + z1 * sin(a)) * R, -(y * cos(n) - z * sin(n)) * R, (z1 * cos(a) - x * sin(a)) * R];
+  };
   const skull = (r, g = 0) => {
     const B = r.L.B,
       R = B.R + g,
-      cx = sin(r.ht * rad) * R * 0.24,
-      J = R * (B.young ? 1.1 : 1.22),
-      cw = R * B.jaw;
-    return {
-      R,
-      cx,
-      J,
-      cw,
-      d: `M${f1(-R)} 0C${f1(-R)} ${f1(-R * 0.62)} ${f1(-R * 0.58)} ${f1(-R * 1.08)} 0 ${f1(-R * 1.08)}C${f1(R * 0.58)} ${f1(-R * 1.08)} ${f1(R)} ${f1(-R * 0.62)} ${f1(R)} 0C${f1(R)} ${f1(J * 0.52)} ${f1(cw + cx)} ${f1(J)} ${f1(cx)} ${f1(J)}C${f1(-cw + cx)} ${f1(J)} ${f1(-R)} ${f1(J * 0.52)} ${f1(-R)} 0Z`,
-    };
+      V = volumes(B),
+      balls = V.map(([x, y, z, q]) => {
+        const p = faceAt(r, x, y, z);
+        return [p[0], p[1], q * B.R + g];
+      }),
+      [c1, c2] = balls.slice(-2);
+    return { R, cx: (c1[0] + c2[0]) / 2, J: max(c1[1], c2[1]) + c1[2], d: poly(hull([[0, 0, R, R * 1.08], ...balls])) };
+  };
+  // how far to the front the face is at a height, which is also its edge when seen from the side
+  const fronts = new WeakMap();
+  const front = (B, y) => {
+    let F = fronts.get(B);
+    if (!F) {
+      const P = hull([[0, 0, 1, 1.08], ...volumes(B).map(([, y, z, q]) => [z, -y, q])]).filter((p) => p[0] > 0);
+      F = P.map((p) => [-p[1], p[0]]).sort((a, b) => a[0] - b[0]);
+      fronts.set(B, F);
+    }
+    return D.keys(F, y);
   };
   // a point on the head in the head's own frame, which turns and tilts as a whole
   const onHead = (r, q, lat, g = 0) => {
@@ -203,5 +233,20 @@
     drop = (c, k) =>
       `M${f1(c[0])} ${f1(c[1] - k * 1.5)}C${f1(c[0] + k * 0.5)} ${f1(c[1] - k * 0.6)} ${f1(c[0] + k)} ${f1(c[1] - k * 0.2)} ${f1(c[0] + k)} ${f1(c[1] + k * 0.25)}a${f1(k)} ${f1(k)} 0 1 1 ${f1(-2 * k)} 0C${f1(c[0] - k)} ${f1(c[1] - k * 0.2)} ${f1(c[0] - k * 0.5)} ${f1(c[1] - k * 0.6)} ${f1(c[0])} ${f1(c[1] - k * 1.5)}Z`;
 
-  Object.assign(D.parts, { PARTS, turned, handOf, handShape, gaps, bareFoot, footOf, sides, skull, onHead, heart, drop });
+  Object.assign(D.parts, {
+    PARTS,
+    turned,
+    handOf,
+    handShape,
+    gaps,
+    bareFoot,
+    footOf,
+    sides,
+    skull,
+    faceAt,
+    front,
+    onHead,
+    heart,
+    drop,
+  });
 })();

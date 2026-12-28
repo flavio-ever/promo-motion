@@ -102,7 +102,7 @@ async function main() {
         '-i',
         path.join(tmp, '%d.png'),
         '-vf',
-        `scale=360:-2,tile=4x${Math.ceil(all.length / 4)}:padding=14:color=white`,
+        `scale=360:-2,tile=${all.length % 3 ? 4 : 3}x${Math.ceil(all.length / (all.length % 3 ? 4 : 3))}:padding=14:color=white`,
         '-frames:v',
         '1',
         '-q:v',
