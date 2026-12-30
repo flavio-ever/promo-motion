@@ -14,8 +14,11 @@ Lengths are usual ranges: [measure the script](script.md#5-how-long). Output is 
 
 ## Mini documentary
 1. **One question, one character.** "Why were Brazil's phone booths shaped like eggs?" beats "The history of telephones".
-2. **Research first.** Two independent sources for each date, number and quote; primary ones when they exist. Keep them in
-   `project.json` under `sources`, with link and access date. If sources disagree, say so or leave it out.
+2. **Dossier before script (mandatory for Data story, Explainer and Mini documentary).** Verify every date, law, rate and price
+   in two independent sources (primary ones first) and show the user a short fact table *before* drafting spoken lines.
+   - **Current prices:** check two live retail listings today, never rely on launch MSRP or older articles alone.
+   - **Foreign currencies:** convert using the day's official exchange rate and show both on screen.
+   - **Disagreements:** if sources disagree, state the range or leave the claim out. Keep every source with link and access date in `project.json`.
 3. **Hook with the strangest true detail**, not with the year of birth.
 4. **Show documents.** `M.photo` moves slowly inside a picture and carries the credit; `M.timeline` walks through dates;
    `M.figure` needs a source to exist. One idea per picture, 3–6 s each.

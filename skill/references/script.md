@@ -61,7 +61,12 @@ End        name, one action, where to find it                            ~3 s
 ```
 
 - Spoken language, short sentences. Verbs and objects instead of adjectives.
-- One concrete number carried from start to end is worth more than three claims.
+- One concrete object or number carried from start to end is worth more than three claims. In data stories and explainers,
+  keep spoken numbers to **4–5 anchors** at most and let on-screen charts carry the rest; link each scene with the question
+  the previous scene opened so the viewer never loses the thread.
+- **Plain-language rule (bar-table test):** translate every technical or tax acronym in speech into what it does in daily
+  life ("the memory that keeps the PC fast", never bare jargon). Convert foreign prices to local currency and anchor big
+  amounts in purchasing power (e.g. minimum wages, months of rent).
 - No slogans, no "say goodbye to", "revolutionize", "complete solution", no lists of functions.
 - Promise only what the screen shows. If the person must type something, say so.
 
@@ -88,8 +93,9 @@ It estimates the seconds of each idea before any voice is made (within about 15%
 2. Cover the voice column: does the image column still tell the story?
 3. Swap the product for a competitor. If nothing breaks, the script is generic.
 4. Does the last scene answer the first?
-5. Is every function confirmed and every on-screen text real? Is every number consistent?
-6. Would someone be hurt or feel mocked? Laugh at the situation, never at the person.
+5. Is every function confirmed and every on-screen text real? Is every number consistent and checked against live sources?
+6. Would a regular person understand every term without pausing? No unexplained acronyms, no unconverted foreign currency, and no more than 4–5 main spoken numbers.
+7. Would someone be hurt or feel mocked? Laugh at the situation, never at the person.
 
 Script only: stop here and show it. Finished video requested: go on to the voice.
 
